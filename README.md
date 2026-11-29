@@ -1,0 +1,44 @@
+# דשבורד מאקרו – ישראל ועולם
+
+דשבורד סטטי שמתעדכן אוטומטית: GitHub Actions מושך נתונים פעמיים ביום, בונה את האתר ומפרסם ל-GitHub Pages.
+
+```
+etl/series.yaml      מרשם הסדרות והגרפים (מקור האמת)
+etl/sources.py       מתאמי מקורות: boi, cbs_price, ecb, eurostat, bis, treasury, fred, worldbank, yahoo
+etl/run.py           ETL: משיכה → טרנספורמציות → web/public/data
+manual/<id>.csv      סדרות בהזנה ידנית (date,value)
+web/                 אפליקציית React + ECharts
+.github/workflows/   עדכון ופריסה אוטומטיים
+```
+
+## הרצה מקומית
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r etl\requirements.txt
+.\.venv\Scripts\python etl\run.py            # כל הסדרות
+.\.venv\Scripts\python etl\run.py --only il_cpi_yoy,spx
+cd web; npm install; npm run dev
+```
+
+## הוספת סדרה
+
+מוסיפים רשומה ל-`series:` ב-[etl/series.yaml](etl/series.yaml) (פירוט השדות בראש הקובץ), ומפנים אליה מגרף ב-`charts:`.
+
+| מקור | `source` | `params` |
+|---|---|---|
+| בנק ישראל (SDMX) | `boi` | `{flow: PRI, code: CP_PCHYTY}` |
+| הלמ"ס – מדדי מחירים | `cbs_price` | `{id: 120010}` |
+| ECB | `ecb` | `{flow: FM, key: D.U2.EUR.4F.KR.DFR.LEV}` |
+| Eurostat | `eurostat` | `{dataset: prc_hicp_minr, filters: {geo: EA, unit: RCH_A, coicop18: TOTAL, freq: M}}` |
+| BIS (ריביות בנקים מרכזיים) | `bis` | `{flow: WS_CBPOL, key: D.US}` |
+| US Treasury | `treasury` | `{tenor: "10 Yr"}` |
+| FRED | `fred` | `{id: CPIAUCSL}` |
+| World Bank | `worldbank` | `{indicator: NY.GDP.MKTP.KD.ZG, country: ISR}` |
+| Yahoo Finance | `yahoo` | `{symbol: "^GSPC"}` |
+| ידני | `manual` | קובץ `manual/<id>.csv` |
+| מחושב | `derived` | `{op: sub, a: <id>, b: <id>, align: M}` |
+
+שמות קודים של בנק ישראל: `https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/structure/dataflow/BOI.STATISTICS/<FLOW>/1.0?references=all&format=sdmx-json` (רשימת `CL_SERIES_CODE_*`).
+
+אם מקור נכשל, הנתון האחרון נשמר והסדרה מסומנת `stale` בלשונית "סטטוס נתונים".
