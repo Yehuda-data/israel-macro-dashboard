@@ -184,7 +184,42 @@ def fetch_eurostat(params: dict, start: str) -> list[tuple[str, float]]:
     return sorted(out)
 
 
+def fetch_bls(params: dict, start: str) -> list[tuple[str, float]]:
+    """BLS public API v2 without a key: 10 years per request, small daily quota - use with incremental: true."""
+    out = []
+    y0, y_end = int(start[:4]), date.today().year
+    while y0 <= y_end:
+        y1 = min(y0 + 9, y_end)
+        body = {"seriesid": [params["id"]], "startyear": str(y0), "endyear": str(y1)}
+        js = None
+        for attempt in range(3):
+            try:
+                r = _session.post("https://api.bls.gov/publicAPI/v2/timeseries/data/", json=body, timeout=60)
+                if r.status_code == 200:
+                    js = r.json()
+                    break
+            except requests.RequestException:
+                pass
+            time.sleep(2 * (attempt + 1))
+        if js is None or js.get("status") != "REQUEST_SUCCEEDED":
+            raise FetchError(f"BLS: {js.get('message') if js else 'request failed'}")
+        for d in js["Results"]["series"][0]["data"]:
+            if d["period"].startswith("M") and d["period"] != "M13" and (v := _to_float(d["value"])) is not None:
+                out.append((f"{d['year']}-{d['period'][1:]}-01", v))
+        y0 = y1 + 1
+    if not out:
+        raise FetchError("No observations returned")
+    return sorted(set(out))
+
+
+def fetch_oecd(params: dict, start: str) -> list[tuple[str, float]]:
+    url = f"https://sdmx.oecd.org/public/rest/data/{params['flow']}/{params['key']}?startPeriod={start[:7]}&format=csv"
+    return _sdmx_csv(http_get(url, timeout=90).content.decode("utf-8-sig"))
+
+
 FETCHERS = {
+    "oecd": fetch_oecd,
+    "bls": fetch_bls,
     "eurostat": fetch_eurostat,
     "boi": fetch_boi,
     "ecb": fetch_ecb,
@@ -206,6 +241,8 @@ SOURCE_LABELS = {
     "fred": "FRED",
     "cbs_price": 'הלמ"ס',
     "eurostat": "Eurostat",
+    "oecd": "OECD",
+    "bls": "BLS",
     "derived": "חישוב",
     "manual": "הזנה ידנית",
 }

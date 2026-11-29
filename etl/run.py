@@ -90,6 +90,8 @@ def load_manual(sid: str) -> list[tuple[str, float]]:
 
 def derive(spec: dict, computed: dict[str, pd.Series]) -> pd.Series:
     p = spec["params"]
+    if p["op"] == "copy":
+        return computed[p["a"]]
     a, b = computed[p["a"]], computed[p["b"]]
     if f := p.get("align"):
         a, b = resample(a, f), resample(b, f)
@@ -172,8 +174,16 @@ def main() -> int:
             elif spec["source"] == "manual":
                 s = to_series(load_manual(sid))
             else:
-                raw = FETCHERS[spec["source"]](spec.get("params", {}), str(spec.get("start", DEFAULT_START)))
-                s = to_series(raw)
+                start = str(spec.get("start", DEFAULT_START))
+                existing = read_existing(sid) if spec.get("incremental") else None
+                if spec.get("incremental") and (spec.get("transform") or spec.get("resample")):
+                    raise ValueError("incremental series must be raw; derive transforms with op: copy")
+                if existing is not None and len(existing):
+                    # Only refetch the recent past and merge it into the stored history.
+                    start = max(start, (existing.index[-1] - pd.DateOffset(years=1)).strftime("%Y-%m-%d"))
+                s = to_series(FETCHERS[spec["source"]](spec.get("params", {}), start))
+                if existing is not None:
+                    s = pd.concat([existing[existing.index < s.index[0]], s])
             s = apply_transforms(s, spec)
             if s.empty:
                 raise ValueError("Series empty after transforms")
@@ -202,6 +212,11 @@ def main() -> int:
         missing = [x for x in chart["series"] if x not in {s["id"] for s in reg["series"]}]
         if missing:
             raise SystemExit(f"Chart {chart['id']} references unknown series {missing}")
+
+    if not only:
+        for f in SERIES_OUT.glob("*.json"):
+            if f.stem not in ids:
+                f.unlink()
 
     catalog = {
         "generated_at": now,

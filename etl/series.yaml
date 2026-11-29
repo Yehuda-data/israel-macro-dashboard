@@ -6,7 +6,8 @@
 #   category   one of categories[].id;  region: IL | US | EA | GLOBAL | ...
 #   unit       display unit ("%", "₪", "נק'", "מדד" ...);  decimals: display precision
 #   freq       D | W | M | Q | A  (of the published output, after resample)
-#   source     boi | ecb | bis | eurostat | yahoo | treasury | worldbank | fred | cbs_price | manual | derived
+#   source     boi | ecb | bis | eurostat | bls | yahoo | treasury | worldbank | fred | cbs_price | manual | derived
+#   incremental  true: refetch only the last year and merge into stored history (for quota-limited APIs; raw only)
 #   params     source-specific (see etl/sources.py);  start: first date (default 2000-01-01)
 #   resample   optional M | Q | A  (resample_how: last | mean)
 #   transform  optional yoy | mom | diff | annualized_qoq;  scale: optional multiplier
@@ -181,9 +182,18 @@ series:
     unit: "%"
     decimals: 1
     freq: M
-    source: fred
-    params: {id: CPIAUCSL}
-    transform: yoy
+    source: oecd
+    params: {flow: "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0", key: USA.M.N.CPI.PA._T.N.GY}
+
+  - id: gb_cpi_yoy
+    title: אינפלציה בבריטניה (CPI, שנתי)
+    category: monetary
+    region: GB
+    unit: "%"
+    decimals: 1
+    freq: M
+    source: oecd
+    params: {flow: "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0", key: GBR.M.N.CPI.PA._T.N.GY}
 
   # ---------------- Global: financial ----------------
   - id: us_10y
@@ -397,7 +407,7 @@ charts:
   - {id: c_il_cpi_cbs, title: "מדד המחירים לצרכן - רמה (הלמ\"ס)", category: monetary, region: IL, series: [il_cpi_cbs], type: line}
   # ===== monetary - global =====
   - {id: c_global_rates, title: "ריביות בנקים מרכזיים", category: monetary, region: GLOBAL, series: [il_policy_rate, us_policy_rate, ea_policy_rate, gb_policy_rate, jp_policy_rate], type: line}
-  - {id: c_global_inflation, title: "אינפלציה בעולם", category: monetary, region: GLOBAL, series: [il_cpi_yoy, us_cpi_yoy, ea_hicp_yoy], type: line}
+  - {id: c_global_inflation, title: "אינפלציה בעולם", category: monetary, region: GLOBAL, series: [il_cpi_yoy, us_cpi_yoy, ea_hicp_yoy, gb_cpi_yoy], type: line}
   # ===== financial - Israel =====
   - {id: c_il_curve, title: "תשואות אג\"ח ממשלתיות נומינליות", category: financial, region: IL, series: [il_zc_nom_1y, il_zc_nom_2y, il_zc_nom_5y, il_zc_nom_10y], type: line}
   - {id: c_il_real_yields, title: "תשואות ריאליות", category: financial, region: IL, series: [il_zc_real_5y, il_zc_real_10y], type: line}

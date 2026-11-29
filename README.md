@@ -33,11 +33,13 @@ cd web; npm install; npm run dev
 | Eurostat | `eurostat` | `{dataset: prc_hicp_minr, filters: {geo: EA, unit: RCH_A, coicop18: TOTAL, freq: M}}` |
 | BIS (ריביות בנקים מרכזיים) | `bis` | `{flow: WS_CBPOL, key: D.US}` |
 | US Treasury | `treasury` | `{tenor: "10 Yr"}` |
-| FRED | `fred` | `{id: CPIAUCSL}` |
+| OECD | `oecd` | `{flow: "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0", key: USA.M.N.CPI.PA._T.N.GY}` |
+| BLS (ארה"ב) | `bls` + `incremental: true` | `{id: CUUR0000SA0}` (בלי מפתח המכסה היומית נגמרת מהר) |
+| FRED | `fred` | `{id: CPIAUCSL}` (לא יציב מ-GitHub Actions) |
 | World Bank | `worldbank` | `{indicator: NY.GDP.MKTP.KD.ZG, country: ISR}` |
 | Yahoo Finance | `yahoo` | `{symbol: "^GSPC"}` |
 | ידני | `manual` | קובץ `manual/<id>.csv` |
-| מחושב | `derived` | `{op: sub, a: <id>, b: <id>, align: M}` |
+| מחושב | `derived` | `{op: sub\|add\|ratio, a: <id>, b: <id>, align: M}` או `{op: copy, a: <id>}` + `transform` |
 
 שמות קודים של בנק ישראל: `https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/structure/dataflow/BOI.STATISTICS/<FLOW>/1.0?references=all&format=sdmx-json` (רשימת `CL_SERIES_CODE_*`).
 
