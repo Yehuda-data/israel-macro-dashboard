@@ -18,7 +18,7 @@ class FetchError(RuntimeError):
     pass
 
 
-def http_get(url: str, *, timeout: int = 60, retries: int = 3, **kw) -> requests.Response:
+def http_get(url: str, *, timeout: int = 60, retries: int = 4, **kw) -> requests.Response:
     last: Exception | None = None
     for attempt in range(retries):
         try:
@@ -28,7 +28,7 @@ def http_get(url: str, *, timeout: int = 60, retries: int = 3, **kw) -> requests
             last = FetchError(f"HTTP {r.status_code} for {url}")
         except requests.RequestException as e:
             last = e
-        time.sleep(2 * (attempt + 1))
+        time.sleep(5 * 2 ** attempt)
     raise FetchError(str(last))
 
 
