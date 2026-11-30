@@ -285,6 +285,43 @@ section + section .section-title {
   flex-wrap: wrap;
 }
 
+.chart-titles {
+  min-width: 0;
+}
+.chart-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.chart-caption {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.start-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.date-input {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 3px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  color-scheme: inherit;
+}
+.date-input.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .range-buttons {
   display: inline-flex;
   background: var(--surface-2);

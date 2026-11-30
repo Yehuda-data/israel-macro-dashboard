@@ -217,7 +217,61 @@ def fetch_oecd(params: dict, start: str) -> list[tuple[str, float]]:
     return _sdmx_csv(http_get(url, timeout=90).content.decode("utf-8-sig"))
 
 
+OECD_MEMBERS = ("AUS AUT BEL CAN CHL COL CRI CZE DNK EST FIN FRA DEU GRC HUN ISL IRL ISR ITA JPN KOR LVA LTU "
+                "LUX MEX NLD NZL NOR POL PRT SVK SVN ESP SWE CHE TUR GBR USA").split()
+_OECD_CPI_FLOWS = ("OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0", "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0")
+
+
+def _oecd_cpi_panel(start: str) -> dict[str, dict[str, float]]:
+    """{country: {date: CPI y/y}} merged from the COICOP-2018 and legacy OECD flows.
+
+    Preference per country-month: national CPI (new flow, then legacy), then HICP (new, then legacy).
+    """
+    key = f"oecd_cpi_panel:{start}"
+    if key in _cache:
+        return _cache[key]  # type: ignore[return-value]
+    ranked: dict[tuple[str, str], tuple[int, float]] = {}
+    for fi, flow in enumerate(_OECD_CPI_FLOWS):
+        url = f"https://sdmx.oecd.org/public/rest/data/{flow}/.M..CPI.PA._T.N.GY?startPeriod={start[:7]}&format=csv"
+        text = http_get(url, timeout=180).content.decode("utf-8-sig")
+        for row in csv.DictReader(io.StringIO(text)):
+            v = _to_float(row.get("OBS_VALUE"))
+            if v is None:
+                continue
+            area = "EA" if row["REF_AREA"] == "EA20" else row["REF_AREA"]
+            rank = (0 if row.get("METHODOLOGY") == "N" else 2) + fi
+            k = (area, norm_period(row["TIME_PERIOD"]))
+            if k not in ranked or rank < ranked[k][0]:
+                ranked[k] = (rank, v)
+    panel: dict[str, dict[str, float]] = {}
+    for (area, d), (_, v) in ranked.items():
+        panel.setdefault(area, {})[d] = v
+    if not panel:
+        raise FetchError("No OECD CPI data")
+    _cache[key] = panel
+    return panel
+
+
+def fetch_oecd_cpi(params: dict, start: str) -> list[tuple[str, float]]:
+    """CPI y/y for one area (params.area) or a cross-country aggregate (params.agg: median) of OECD members."""
+    panel = _oecd_cpi_panel(start)
+    if area := params.get("area"):
+        out = sorted(panel.get(area, {}).items())
+    else:
+        import statistics
+        min_n = params.get("min_countries", 25)
+        by_date: dict[str, list[float]] = {}
+        for c in OECD_MEMBERS:
+            for d, v in panel.get(c, {}).items():
+                by_date.setdefault(d, []).append(v)
+        out = sorted((d, statistics.median(vs)) for d, vs in by_date.items() if len(vs) >= min_n)
+    if not out:
+        raise FetchError("No observations returned")
+    return out
+
+
 FETCHERS = {
+    "oecd_cpi": fetch_oecd_cpi,
     "oecd": fetch_oecd,
     "bls": fetch_bls,
     "eurostat": fetch_eurostat,
@@ -242,6 +296,7 @@ SOURCE_LABELS = {
     "cbs_price": 'הלמ"ס',
     "eurostat": "Eurostat",
     "oecd": "OECD",
+    "oecd_cpi": "OECD",
     "bls": "BLS",
     "derived": "חישוב",
     "manual": "הזנה ידנית",

@@ -2,20 +2,33 @@ export type Region = 'IL' | 'US' | 'EA' | 'GB' | 'JP' | 'GLOBAL';
 export type Unit = '%' | '₪' | '$' | "נק'" | 'מדד' | 'נ.ב.';
 export type Freq = 'D' | 'M' | 'Q' | 'A';
 export type SeriesStatus = 'ok' | 'stale' | 'error';
-export type ChartType = 'line' | 'bar' | 'area';
+export type ChartType = 'line' | 'bar' | 'area' | 'curve' | 'rebased' | 'period_return';
+export type LineStyleType = 'solid' | 'dashed' | 'dotted';
 
 export interface Category {
   id: string;
   title: string;
 }
 
+export interface CurveDef {
+  label: string;
+  /** Series ids, aligned index-by-index with `tenors`. */
+  series: string[];
+  /** Tenor in years (e.g. 0.25 = 3M). */
+  tenors: number[];
+}
+
 export interface ChartDef {
   id: string;
   title: string;
+  subtitle?: string;
   category: string;
   region: Region;
-  series: string[];
+  /** Absent for "curve" charts, which use `curves` instead. */
+  series?: string[];
   type: ChartType;
+  curves?: CurveDef[];
+  compare_years_ago?: number;
 }
 
 export interface SeriesMeta {
@@ -31,6 +44,11 @@ export interface SeriesMeta {
   notes?: string;
   source: string;
   source_label: string;
+  /** Original publisher when data is fetched via an aggregator (e.g. הלמ"ס via BOI). */
+  primary_source?: string;
+  /** CSS colour override used in every chart. */
+  color?: string;
+  line_style?: LineStyleType;
   status: SeriesStatus;
   error?: string;
   count: number;

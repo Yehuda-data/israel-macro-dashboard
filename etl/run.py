@@ -69,12 +69,24 @@ def apply_transforms(s: pd.Series, spec: dict) -> pd.Series:
             pass
         case "yoy":
             s = yoy(s)
+        case "yoy_3m":
+            # Last 3 observations vs. the same 3 months a year earlier.
+            s = yoy(s.rolling(3).mean().dropna())
+        case "annual_growth":
+            # Calendar-year growth from sub-annual levels; only complete years are used.
+            per_year = {"M": 12, "Q": 4}[spec.get("input_freq", "Q")]
+            g = s.groupby(s.index.year)
+            yearly = g.sum()[g.count() == per_year]
+            s = (yearly.pct_change() * 100).dropna()
+            s.index = pd.to_datetime([f"{y}-01-01" for y in s.index])
         case "mom":
             s = s.pct_change() * 100
         case "diff":
             s = s.diff()
         case "annualized_qoq":
             s = ((s / s.shift(1)) ** 4 - 1) * 100
+        case "rolling_sum":
+            s = s.rolling(spec.get("window", 12)).sum()
         case other:
             raise ValueError(f"Unknown transform {other}")
     if scale := spec.get("scale"):
@@ -95,7 +107,14 @@ def derive(spec: dict, computed: dict[str, pd.Series]) -> pd.Series:
     a, b = computed[p["a"]], computed[p["b"]]
     if f := p.get("align"):
         a, b = resample(a, f), resample(b, f)
+    if p.get("ffill_b"):
+        # Carry the latest b (e.g. quarterly GDP) forward onto a's (monthly) dates.
+        b = b.reindex(b.index.union(a.index)).ffill().reindex(a.index)
     a, b = a.align(b, join="inner")
+    if p["op"] == "fwd":
+        # Implied forward rate (%) between tenors ta < tb from zero-coupon yields a (ta) and b (tb).
+        ta, tb = p["ta"], p["tb"]
+        return (((1 + b / 100) ** tb / (1 + a / 100) ** ta) ** (1 / (tb - ta)) - 1) * 100
     return {"sub": a - b, "add": a + b, "ratio": a / b}[p["op"]]
 
 
@@ -108,7 +127,7 @@ def read_existing(sid: str) -> pd.Series | None:
 
 def meta_for(spec: dict, s: pd.Series | None, status: str, error: str | None, now: str) -> dict:
     m = {k: spec.get(k) for k in ("id", "title", "short", "category", "region", "unit", "freq",
-                                  "decimals", "kpi", "notes", "source_url")}
+                                  "decimals", "kpi", "notes", "source_url", "color", "line_style", "primary_source")}
     m = {k: v for k, v in m.items() if v is not None}
     m["source"] = spec["source"]
     m["source_label"] = spec.get("source_label") or SOURCE_LABELS.get(spec["source"], spec["source"])

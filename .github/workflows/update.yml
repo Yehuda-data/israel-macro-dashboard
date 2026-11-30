@@ -2,8 +2,8 @@ name: Update data & deploy
 
 on:
   schedule:
-    - cron: "30 4 * * *"   # ~07:30 Israel - morning refresh
-    - cron: "15 16 * * *"  # ~18:15/19:15 Israel - after BOI rates & CPI release (18:30 on the 15th)
+    # GitHub delays scheduled runs (sometimes by hours), so run often at an off-peak minute.
+    - cron: "23 */2 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -39,7 +39,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add web/public/data
-          if ! git diff --cached --quiet; then
+          # Commit only when observations changed; timestamp-only catalog changes are still deployed.
+          if ! git diff --cached --quiet -- web/public/data/series; then
             git commit -m "data: update $(date -u +'%Y-%m-%d %H:%M') UTC"
             git pull --rebase
             git push

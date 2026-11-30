@@ -2,21 +2,28 @@
 #
 # Series fields:
 #   id         unique snake_case id (also the data file name)
-#   title      Hebrew display title;  short: optional short label for KPI cards
-#   category   one of categories[].id;  region: IL | US | EA | GLOBAL | ...
+#   title      Hebrew display title;  short: optional short label for KPI cards / legends
+#   category   one of categories[].id;  region: IL | US | EA | GB | JP | GLOBAL
 #   unit       display unit ("%", "₪", "נק'", "מדד" ...);  decimals: display precision
 #   freq       D | W | M | Q | A  (of the published output, after resample)
-#   source     boi | ecb | bis | eurostat | bls | yahoo | treasury | worldbank | fred | cbs_price | manual | derived
-#   incremental  true: refetch only the last year and merge into stored history (for quota-limited APIs; raw only)
+#   source     boi | cbs_price | ecb | eurostat | bis | oecd | oecd_cpi | treasury | yahoo | worldbank | fred | bls
+#              | manual | derived
+#   primary_source  original producer when republished (e.g. 'הלמ"ס' for CBS data served by BOI)
 #   params     source-specific (see etl/sources.py);  start: first date (default 2000-01-01)
+#   incremental  true: refetch only the last year and merge into stored history (quota-limited APIs; raw only)
 #   resample   optional M | Q | A  (resample_how: last | mean)
-#   transform  optional yoy | mom | diff | annualized_qoq;  scale: optional multiplier
+#   transform  optional yoy | yoy_3m | mom | diff | annualized_qoq | annual_growth | rolling_sum (window: N)
+#   scale      optional multiplier applied after the transform
+#   color / line_style  optional fixed chart styling (hex / solid | dashed | dotted)
 #   kpi        true to show as headline card;  disabled: true to skip
 #   max_age_days  optional override for the 'outdated' flag (days after period end)
-#   manual     source reads manual/<id>.csv with columns date,value
-#   derived    params: {op: sub|add|ratio, a: <id>, b: <id>, align: M|Q (optional)}
+#   manual     reads manual/<id>.csv with columns date,value
+#   derived    params: {op: sub|add|ratio, a, b, align: M|Q, ffill_b: bool} | {op: copy, a}
+#              | {op: fwd, a, b, ta, tb}  (implied forward rate between zero-coupon tenors ta<tb)
 #
-# Charts group series for display: {id, title, category, region, series: [...], type: line|bar|area}
+# Charts: {id, title, subtitle?, category, region, type, series: [...]}
+#   type: line | bar | area | rebased | period_return | curve
+#   curve: curves: [{label, series: [...], tenors: [years...]}], compare_years_ago: N
 
 categories:
   - {id: real, title: "ריאלי"}
@@ -25,417 +32,189 @@ categories:
   - {id: housing, title: "נדל\"ן"}
 
 series:
-  # ---------------- Israel: monetary ----------------
-  - id: il_policy_rate
-    title: ריבית בנק ישראל
-    short: ריבית בנק ישראל
-    category: monetary
-    region: IL
-    unit: "%"
-    decimals: 2
-    freq: D
-    source: boi
-    params: {flow: BR, code: MNT_RIB_BOI_D}
-    kpi: true
+  # =====================================================================
+  # REAL – Israel (CBS data republished by BOI)
+  # =====================================================================
+  - {id: il_gdp_qoq_ann, title: "תוצר - שיעור שינוי רבעוני במונחים שנתיים", short: "תוצר", category: real, region: IL, unit: "%", decimals: 1, freq: Q, source: boi, primary_source: 'הלמ"ס', params: {flow: NA, code: GDP_Q_FP_SA_ANNPCH}, kpi: true, color: "#1f6feb"}
+  - {id: il_gdp_bs_qoq_ann, title: "תוצר המגזר העסקי - שיעור שינוי רבעוני במונחים שנתיים", short: "תוצר עסקי", category: real, region: IL, unit: "%", decimals: 1, freq: Q, source: boi, primary_source: 'הלמ"ס', params: {flow: NA, code: GDP_BS_Q_FP_SA_ANNPCH}, color: "#f0883e"}
+  - {id: il_gdp_annual, title: "צמיחת התוצר - שנתי", short: "תוצר", category: real, region: IL, unit: "%", decimals: 1, freq: A, source: boi, primary_source: 'הלמ"ס', params: {flow: NA, code: BI_PCT_GDP_A_FP}, start: 1996-01-01, color: "#1f6feb"}
+  - {id: il_gdp_bs_annual, title: "צמיחת תוצר המגזר העסקי - שנתי", short: "תוצר עסקי", category: real, region: IL, unit: "%", decimals: 1, freq: A, source: boi, primary_source: 'הלמ"ס', params: {flow: NA, code: BI_PCT_GDP_BS_A_FP}, start: 1996-01-01, color: "#f0883e"}
+  - {id: il_consumption_qoq_ann, title: "צריכה פרטית - שיעור שינוי רבעוני במונחים שנתיים", category: real, region: IL, unit: "%", decimals: 1, freq: Q, source: boi, primary_source: 'הלמ"ס', params: {flow: NA, code: C_Q_FP_SA_ANNPCH}}
 
-  - id: il_cpi_cbs
-    title: מדד המחירים לצרכן (הלמ"ס, ישיר)
-    category: monetary
-    region: IL
-    unit: מדד
-    decimals: 1
-    freq: M
-    source: cbs_price
-    params: {id: 120010}
-    notes: בדיקת גישה ישירה ל-API של הלמ"ס
+  - {id: il_unemployment, title: "שיעור האבטלה 15+", short: "אבטלה", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: LBM, code: UE_R_M_SA}, kpi: true, color: "#1f6feb"}
+  - {id: il_unemployment_25_64, title: "שיעור האבטלה 25-64", short: "25-64", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: LBM, code: UE_R_A25_64_M_SA}, color: "#f0883e"}
+  - {id: il_employment, title: "שיעור התעסוקה 15+", short: "15+", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: LBM, code: EM_R_M_SA}, color: "#1f6feb"}
+  - {id: il_employment_25_64, title: "שיעור התעסוקה 25-64", short: "25-64", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: LBM, code: EM_R_A25_64_M_SA}, color: "#f0883e"}
+  - {id: il_participation, title: "שיעור ההשתתפות בכוח העבודה 15+", short: "15+", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: LBM, code: LF_R_M_SA}, color: "#1f6feb"}
+  - {id: il_participation_25_64, title: "שיעור ההשתתפות בכוח העבודה 25-64", short: "25-64", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: LBM, code: LF_R_A25_64_M_SA}, color: "#f0883e"}
+  - {id: il_job_openings, title: "משרות פנויות", category: real, region: IL, unit: "משרות", decimals: 0, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: LBM, code: LMS_JOB_OPENINGS_TOT_M_SA}}
 
-  # ---------------- Israel: financial ----------------
-  - id: il_usd_ils
-    title: שער דולר-שקל (יציג)
-    short: דולר/שקל
-    category: financial
-    region: IL
-    unit: "₪"
-    decimals: 3
-    freq: D
-    source: boi
-    params: {flow: EXR, code: RER_USD_ILS}
-    kpi: true
+  # Wages: 3 latest months vs. the same 3 months a year earlier (nominal, SA)
+  - {id: il_wage_total_3m, title: "שכר ממוצע - סך המשק", short: "סך המשק", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: LBM, code: AW_M_SA}, transform: yoy_3m, color: "#1f6feb"}
+  - {id: il_wage_business_3m, title: "שכר ממוצע - המגזר העסקי", short: "מגזר עסקי", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: LBM, code: AW_BS_M_SA}, transform: yoy_3m, color: "#f0883e"}
+  - {id: il_wage_hitech_3m, title: "שכר ממוצע - הייטק", short: "הייטק", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: LBM, code: CLS11_AW_HITECH_M_SA}, transform: yoy_3m, color: "#8250df"}
+  - {id: il_wage_public_3m, title: "שכר ממוצע - שירותים ציבוריים", short: "מגזר ציבורי", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: LBM, code: AW_GOV_NO_FRN_M_SA}, transform: yoy_3m, color: "#2da44e"}
 
-  - id: il_eur_ils
-    title: שער אירו-שקל (יציג)
-    short: אירו/שקל
-    category: financial
-    region: IL
-    unit: "₪"
-    decimals: 3
-    freq: D
-    source: boi
-    params: {flow: EXR, code: RER_EUR_ILS}
+  # Fiscal: 12-month deficit as % of GDP (central government excl. credit / nominal GDP of last 4 quarters)
+  - {id: il_deficit_12m_nis, title: "גירעון הממשלה ב-12 החודשים האחרונים", category: real, region: IL, unit: "מיליוני ₪", decimals: 0, freq: M, source: boi, primary_source: "משרד האוצר", params: {flow: PS, code: OZAR_A5TZM_M}, transform: rolling_sum, window: 12, scale: 0.001}
+  - {id: il_gdp_nominal_4q, title: "תוצר נומינלי - 4 רבעונים אחרונים", category: real, region: IL, unit: "מיליוני ₪", decimals: 0, freq: Q, source: boi, primary_source: 'הלמ"ס', params: {flow: NA, code: GDP_Q_N}, transform: rolling_sum, window: 4}
+  - {id: il_deficit_12m_gdp, title: "גירעון ב-12 החודשים האחרונים (% תוצר)", short: "גירעון (% תוצר)", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: derived, params: {op: ratio, a: il_deficit_12m_nis, b: il_gdp_nominal_4q, ffill_b: true}, scale: -100, kpi: true, notes: "גירעון הממשלה המרכזית ללא מתן אשראי, מחולק בתוצר הנומינלי של 4 הרבעונים האחרונים שפורסמו"}
+  - {id: il_deficit_gg_annual, title: "גירעון הממשלה הרחבה - שנתי (% תוצר)", category: real, region: IL, unit: "%", decimals: 1, freq: A, source: boi, params: {flow: PS, code: DEF_TOTAL_R_GDP_A}, scale: -1}
 
-  - id: il_ta125
-    title: מדד ת"א-125
-    short: ת"א-125
-    category: financial
-    region: IL
-    unit: נק'
-    decimals: 0
-    freq: D
-    source: yahoo
-    params: {symbol: "^TA125.TA"}
-    kpi: true
+  # =====================================================================
+  # MONETARY – Israel
+  # =====================================================================
+  - {id: il_policy_rate, title: "ריבית בנק ישראל", short: "ריבית בנק ישראל", category: monetary, region: IL, unit: "%", decimals: 2, freq: D, source: boi, params: {flow: BR, code: MNT_RIB_BOI_D}, kpi: true, color: "#1f6feb"}
+  - {id: il_cpi_yoy, title: "אינפלציה - 12 חודשים", short: "אינפלציה", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: PRI, code: CP_PCHYTY}, kpi: true, color: "#1f6feb"}
+  - {id: il_core_cpi_yoy, title: "אינפלציית ליבה (ללא אנרגיה, פירות וירקות)", short: "ליבה", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: PRI, code: PT_NO_EN_7_PCHYTY}, color: "#f0883e"}
+  - {id: il_cpi_housing_yoy, title: "סעיף הדיור במדד - 12 חודשים", short: "דיור", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: PRI, code: CP020000_PCHYTY}, color: "#8250df"}
+  - {id: il_cpi_ex_housing_yoy, title: "מדד ללא דיור - 12 חודשים", short: "ללא דיור", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: PRI, code: CP04_PCHYTY}, color: "#2da44e"}
+  - {id: il_cpi_mom, title: "מדד המחירים לצרכן - שינוי חודשי", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: PRI, code: CP_PCH}}
+  - {id: il_infl_target_low, title: "יעד האינפלציה - גבול תחתון", short: "גבול תחתון", category: monetary, region: IL, unit: "%", decimals: 0, freq: M, source: boi, params: {flow: ZCM, code: INF_MIN_TRGT_D}, resample: M, color: "#8c959f", line_style: dashed}
+  - {id: il_infl_target_high, title: "יעד האינפלציה - גבול עליון", short: "גבול עליון", category: monetary, region: IL, unit: "%", decimals: 0, freq: M, source: boi, params: {flow: ZCM, code: INF_MAX_TRGT_D}, resample: M, color: "#8c959f", line_style: dashed}
 
-  # ---------------- Israel: housing ----------------
-  - id: il_home_price_index
-    title: מדד מחירי הדירות
-    category: housing
-    region: IL
-    unit: מדד
-    decimals: 1
-    freq: M
-    source: boi
-    params: {flow: REAL_ES_DF, code: IND_FLT_M}
+  # Inflation expectations, 12 months ahead (monthly averages, BOI)
+  - {id: il_infl_exp_1y, title: "ציפיות לשנה - שוק ההון", short: "ציפיות - שוק ההון", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: EXP_EXP_01Y_BI_MA}, kpi: true, color: "#1f6feb"}
+  - {id: il_infl_exp_spf_1y, title: "ציפיות לשנה - חזאים", short: "חזאים", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: SPF_FCT_CP_01Y_AVG_MA}, color: "#f0883e"}
+  - {id: il_infl_exp_swap_1y, title: "ציפיות לשנה - עסקאות סוואפ", short: "סוואפ", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: EXP_EXP_ISSWIT1_01Y_MA}, color: "#8250df"}
+  - {id: il_infl_exp_fwd_1_2, title: "ציפיות פורוורד: שנה שנייה", short: "שנה 2", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: EXP_EXB_FRW_ZD_01Y_02Y_MA}, color: "#1f6feb"}
+  - {id: il_infl_exp_fwd_2_3, title: "ציפיות פורוורד: שנה שלישית", short: "שנה 3", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: EXP_EXB_FRW_ZD_02Y_03Y_MA}, color: "#f0883e"}
+  - {id: il_infl_exp_fwd_5_10, title: "ציפיות פורוורד: שנים 5-10", short: "שנים 5-10", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: EXP_EXB_FRW_ZD_05Y_10Y_MA}, color: "#8250df"}
 
-  - id: il_home_price_yoy
-    title: מחירי דירות - שינוי שנתי
-    short: מחירי דירות (שנתי)
-    category: housing
-    region: IL
-    unit: "%"
-    decimals: 1
-    freq: M
-    source: boi
-    params: {flow: REAL_ES_DF, code: IND_FLT_M}
-    transform: yoy
-    kpi: true
+  # Real rate & market pricing of the policy rate
+  - {id: il_real_policy_rate, title: "ריבית ריאלית ex-ante (ריבית בנק ישראל פחות ציפיות לשנה)", short: "ריבית ריאלית ex-ante", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: derived, params: {op: sub, a: il_policy_rate, b: il_infl_exp_1y, align: M}, color: "#f0883e", notes: "ריבית בנק ישראל בסוף החודש פחות ציפיות האינפלציה ל-12 חודשים משוק ההון (ממוצע חודשי)"}
+  - {id: il_zc_real_1y, title: "תשואה ריאלית לשנה (אג\"ח צמודות)", short: "תשואה ריאלית לשנה", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZRD_01Y_MA}, color: "#2da44e"}
+  - {id: il_policy_rate_m, title: "ריבית בנק ישראל (סוף חודש)", short: "ריבית בנק ישראל", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: derived, params: {op: copy, a: il_policy_rate}, resample: M, color: "#1f6feb"}
+  - {id: il_implied_avg_12m, title: "ריבית ממוצעת מגולמת ל-12 החודשים הקרובים", short: "ממוצע מגולם 12 ח'", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: derived, params: {op: copy, a: il_zc_nom_1y}, color: "#f0883e"}
+  - {id: il_implied_fwd_1y1y, title: "ריבית שנתית מגולמת בעוד שנה (פורוורד 1Y1Y)", short: "פורוורד 1Y1Y", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: derived, params: {op: fwd, a: il_zc_nom_1y, b: il_zc_nom_2y, ta: 1, tb: 2}, color: "#8250df", line_style: dashed}
 
-  # ---------------- Israel: real ----------------
-  - id: il_gdp_growth_annual
-    title: צמיחת התוצר - שנתי (World Bank)
-    category: real
-    region: IL
-    unit: "%"
-    decimals: 1
-    freq: A
-    source: worldbank
-    params: {indicator: NY.GDP.MKTP.KD.ZG, country: ISR}
-    start: 1995-01-01
+  # Money
+  - {id: il_m1_yoy, title: "M1 - שינוי שנתי", short: "M1", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: MAG, code: MAG_M1_SA_M}, transform: yoy}
+  - {id: il_broad_money_yoy, title: "כסף רחב (M3) - שינוי שנתי", short: "M3", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: MAG, code: MAG_BROAD_MONEY_M_E_SA}, transform: yoy}
+  - {id: il_monetary_base_yoy, title: "בסיס כספי - שינוי שנתי", short: "בסיס כספי", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: MAG, code: MAG_MONETARY_BASE_S_B_MA}, transform: yoy}
 
-  # ---------------- Global: monetary ----------------
-  - id: us_policy_rate
-    title: ריבית הפד (ארה"ב)
-    short: ריבית הפד
-    category: monetary
-    region: US
-    unit: "%"
-    decimals: 2
-    freq: D
-    source: bis
-    params: {flow: WS_CBPOL, key: D.US}
-    kpi: true
+  # =====================================================================
+  # MONETARY – Global
+  # =====================================================================
+  - {id: us_policy_rate, title: "ריבית הפד (ארה\"ב)", short: "ריבית הפד", category: monetary, region: US, unit: "%", decimals: 2, freq: D, source: bis, params: {flow: WS_CBPOL, key: D.US}, kpi: true, color: "#d1242f"}
+  - {id: ea_policy_rate, title: "ריבית ה-ECB (פיקדון)", short: "ECB", category: monetary, region: EA, unit: "%", decimals: 2, freq: D, source: ecb, params: {flow: FM, key: D.U2.EUR.4F.KR.DFR.LEV}, color: "#8250df"}
+  - {id: gb_policy_rate, title: "ריבית בנק אנגליה", short: "בנק אנגליה", category: monetary, region: GB, unit: "%", decimals: 2, freq: D, source: bis, params: {flow: WS_CBPOL, key: D.GB}, color: "#2da44e"}
+  - {id: jp_policy_rate, title: "ריבית בנק יפן", short: "בנק יפן", category: monetary, region: JP, unit: "%", decimals: 2, freq: D, source: bis, params: {flow: WS_CBPOL, key: D.JP}, color: "#bf8700"}
 
-  - id: ea_policy_rate
-    title: ריבית ה-ECB (פיקדון)
-    short: ריבית ECB
-    category: monetary
-    region: EA
-    unit: "%"
-    decimals: 2
-    freq: D
-    source: ecb
-    params: {flow: FM, key: D.U2.EUR.4F.KR.DFR.LEV}
+  # International CPI comparison (OECD; national CPI, HICP where national is unavailable)
+  - {id: oecd_cpi_median, title: "חציון מדינות ה-OECD", short: "חציון OECD", category: monetary, region: GLOBAL, unit: "%", decimals: 1, freq: M, source: oecd_cpi, params: {agg: median}, color: "#57606a", line_style: dashed}
+  - {id: oecd_cpi_ea, title: "גוש האירו", short: "גוש האירו", category: monetary, region: EA, unit: "%", decimals: 1, freq: M, source: oecd_cpi, params: {area: EA}, color: "#8250df"}
+  - {id: oecd_cpi_us, title: "ארה\"ב", short: "ארה\"ב", category: monetary, region: US, unit: "%", decimals: 1, freq: M, source: oecd_cpi, params: {area: USA}, color: "#d1242f"}
+  - {id: oecd_cpi_il, title: "ישראל", short: "ישראל", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: oecd_cpi, params: {area: ISR}, color: "#1f6feb"}
 
-  - id: gb_policy_rate
-    title: ריבית בנק אנגליה
-    category: monetary
-    region: GB
-    unit: "%"
-    decimals: 2
-    freq: D
-    source: bis
-    params: {flow: WS_CBPOL, key: D.GB}
-
-  - id: jp_policy_rate
-    title: ריבית בנק יפן
-    category: monetary
-    region: JP
-    unit: "%"
-    decimals: 2
-    freq: D
-    source: bis
-    params: {flow: WS_CBPOL, key: D.JP}
-
-  - id: ea_hicp_yoy
-    title: אינפלציה בגוש האירו (HICP, שנתי)
-    category: monetary
-    region: EA
-    unit: "%"
-    decimals: 1
-    freq: M
-    source: eurostat
-    params: {dataset: prc_hicp_minr, filters: {geo: EA, unit: RCH_A, coicop18: TOTAL, freq: M}}
-
-  - id: us_cpi_yoy
-    title: אינפלציה בארה"ב (CPI, שנתי)
-    category: monetary
-    region: US
-    unit: "%"
-    decimals: 1
-    freq: M
-    source: oecd
-    params: {flow: "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0", key: USA.M.N.CPI.PA._T.N.GY}
-
-  - id: gb_cpi_yoy
-    title: אינפלציה בבריטניה (CPI, שנתי)
-    category: monetary
-    region: GB
-    unit: "%"
-    decimals: 1
-    freq: M
-    source: oecd
-    params: {flow: "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0", key: GBR.M.N.CPI.PA._T.N.GY}
-
-  # ---------------- Global: financial ----------------
-  - id: us_10y
-    title: תשואת אג"ח ארה"ב 10 שנים
-    short: ארה"ב 10Y
-    category: financial
-    region: US
-    unit: "%"
-    decimals: 2
-    freq: D
-    source: treasury
-    params: {tenor: "10 Yr"}
-    start: 2000-01-01
-    kpi: true
-
-  - id: us_2y
-    title: תשואת אג"ח ארה"ב 2 שנים
-    category: financial
-    region: US
-    unit: "%"
-    decimals: 2
-    freq: D
-    source: treasury
-    params: {tenor: "2 Yr"}
-    start: 2000-01-01
-
-  - id: us_3m
-    title: תשואת אג"ח ארה"ב 3 חודשים
-    category: financial
-    region: US
-    unit: "%"
-    decimals: 2
-    freq: D
-    source: treasury
-    params: {tenor: "3 Mo"}
-    start: 2000-01-01
-
-  - id: us_10y_2y_spread
-    title: מרווח 10Y-2Y בארה"ב
-    category: financial
-    region: US
-    unit: "נ.ב."
-    decimals: 0
-    freq: D
-    source: derived
-    params: {op: sub, a: us_10y, b: us_2y}
-    scale: 100
-
-  - id: de_10y
-    title: תשואת אג"ח גוש האירו AAA 10 שנים
-    category: financial
-    region: EA
-    unit: "%"
-    decimals: 2
-    freq: D
-    source: ecb
-    params: {flow: YC, key: B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y}
-    start: 2005-01-01
-
-  - id: spx
-    title: S&P 500
-    category: financial
-    region: US
-    unit: נק'
-    decimals: 0
-    freq: D
-    source: yahoo
-    params: {symbol: "^GSPC"}
-    kpi: true
-
-  - id: nasdaq
-    title: נאסד"ק
-    category: financial
-    region: US
-    unit: נק'
-    decimals: 0
-    freq: D
-    source: yahoo
-    params: {symbol: "^IXIC"}
-
-  - id: stoxx50
-    title: Euro Stoxx 50
-    category: financial
-    region: EA
-    unit: נק'
-    decimals: 0
-    freq: D
-    source: yahoo
-    params: {symbol: "^STOXX50E"}
-
-  - id: vix
-    title: VIX - מדד הפחד
-    category: financial
-    region: US
-    unit: נק'
-    decimals: 1
-    freq: D
-    source: yahoo
-    params: {symbol: "^VIX"}
-
-  - id: dxy
-    title: מדד הדולר (DXY)
-    category: financial
-    region: GLOBAL
-    unit: נק'
-    decimals: 1
-    freq: D
-    source: yahoo
-    params: {symbol: "DX-Y.NYB"}
-
-  - id: eur_usd
-    title: אירו-דולר
-    category: financial
-    region: GLOBAL
-    unit: "$"
-    decimals: 4
-    freq: D
-    source: ecb
-    params: {flow: EXR, key: D.USD.EUR.SP00.A}
-
-  - id: brent
-    title: נפט ברנט
-    short: ברנט
-    category: financial
-    region: GLOBAL
-    unit: "$"
-    decimals: 1
-    freq: D
-    source: yahoo
-    params: {symbol: "BZ=F"}
-    start: 2008-01-01
-    kpi: true
-
-  - id: gold
-    title: זהב
-    category: financial
-    region: GLOBAL
-    unit: "$"
-    decimals: 0
-    freq: D
-    source: yahoo
-    params: {symbol: "GC=F"}
-
-  # ================= Israel (codes verified against BOI SDMX, Nov 2026) =================
-  # ---- monetary: inflation ----
-  - {id: il_cpi_yoy, title: "אינפלציה - מדד המחירים לצרכן (12 חודשים)", short: אינפלציה, category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: PRI, code: CP_PCHYTY}, kpi: true}
-  - {id: il_core_cpi_yoy, title: "אינפלציית ליבה (ללא אנרגיה, פירות וירקות)", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: PRI, code: PT_NO_EN_7_PCHYTY}}
-  - {id: il_cpi_housing_yoy, title: "סעיף הדיור במדד (12 חודשים)", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: PRI, code: CP020000_PCHYTY}}
-  - {id: il_cpi_ex_housing_yoy, title: "מדד ללא דיור (12 חודשים)", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: PRI, code: CP04_PCHYTY}}
-  - {id: il_cpi_mom, title: "מדד המחירים לצרכן - שינוי חודשי", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: PRI, code: CP_PCH}}
-  - {id: il_infl_target_low, title: "יעד האינפלציה - גבול תחתון", category: monetary, region: IL, unit: "%", decimals: 0, freq: M, source: boi, params: {flow: ZCM, code: INF_MIN_TRGT_D}, resample: M}
-  - {id: il_infl_target_high, title: "יעד האינפלציה - גבול עליון", category: monetary, region: IL, unit: "%", decimals: 0, freq: M, source: boi, params: {flow: ZCM, code: INF_MAX_TRGT_D}, resample: M}
-  # ---- monetary: expectations & market pricing ----
-  - {id: il_infl_exp_1y, title: "ציפיות אינפלציה לשנה - שוק ההון", short: ציפיות לשנה, category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: EXP_EXP_01Y_BI_MA}, kpi: true}
-  - {id: il_infl_exp_spf_1y, title: "ציפיות אינפלציה לשנה - חזאים", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: SPF_FCT_CP_01Y_AVG_MA}}
-  - {id: il_infl_exp_swap_1y, title: "ציפיות אינפלציה לשנה - סוואפ", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: EXP_EXP_ISSWIT1_01Y_MA}}
-  - {id: il_infl_exp_5y, title: "ציפיות אינפלציה ל-5 שנים", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: EXP_EXB_ZD_5Y_MA}}
-  - {id: il_infl_exp_fwd_5_10, title: "ציפיות אינפלציה פורוורד 5-10 שנים", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: EXP_EXB_FRW_ZD_05Y_10Y_MA}}
-  - {id: il_real_policy_rate, title: "ריבית ריאלית צופה פני עתיד", category: monetary, region: IL, unit: "%", decimals: 2, freq: M, source: derived, params: {op: sub, a: il_policy_rate, b: il_infl_exp_1y, align: M}, notes: "ריבית בנק ישראל (סוף חודש) פחות ציפיות האינפלציה לשנה משוק ההון"}
-  - {id: il_implied_rate_gap, title: "תמחור שוק: תשואת שנה פחות ריבית בנק ישראל", category: monetary, region: IL, unit: "נ.ב.", decimals: 0, freq: M, source: derived, params: {op: sub, a: il_zc_nom_1y, b: il_policy_rate, align: M}, scale: 100, notes: "ערך שלילי = השוק מתמחר הורדות ריבית בשנה הקרובה (קירוב, ממוצע חודשי)"}
-  # ---- monetary: money ----
-  - {id: il_m1_yoy, title: "M1 - שינוי שנתי", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: MAG, code: MAG_M1_SA_M}, transform: yoy}
-  - {id: il_broad_money_yoy, title: "כסף רחב (M3) - שינוי שנתי", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: MAG, code: MAG_BROAD_MONEY_M_E_SA}, transform: yoy}
-  - {id: il_monetary_base_yoy, title: "בסיס כספי - שינוי שנתי", category: monetary, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: MAG, code: MAG_MONETARY_BASE_S_B_MA}, transform: yoy}
-
-  # ---- financial: bond curve (monthly averages) ----
-  - {id: il_zc_nom_1y, title: "תשואה נומינלית לשנה (אפס-קופון)", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZND_01Y_MA}}
-  - {id: il_zc_nom_2y, title: "תשואה נומינלית ל-2 שנים", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZND_02Y_MA}}
-  - {id: il_zc_nom_5y, title: "תשואה נומינלית ל-5 שנים", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZND_05Y_MA}}
-  - {id: il_zc_nom_10y, title: "תשואה נומינלית ל-10 שנים", short: "ישראל 10Y", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZND_10Y_MA}, kpi: true}
-  - {id: il_zc_real_5y, title: "תשואה ריאלית ל-5 שנים", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZRD_05Y_MA}}
-  - {id: il_zc_real_10y, title: "תשואה ריאלית ל-10 שנים", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZRD_10Y_MA}}
-  - {id: il_curve_10y_2y, title: "שיפוע העקום בישראל 10Y-2Y", category: financial, region: IL, unit: "נ.ב.", decimals: 0, freq: M, source: derived, params: {op: sub, a: il_zc_nom_10y, b: il_zc_nom_2y}, scale: 100}
+  # =====================================================================
+  # FINANCIAL – Israel
+  # =====================================================================
+  - {id: il_zc_nom_1y, title: "תשואה נומינלית - שנה", short: "1Y", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZND_01Y_MA}}
+  - {id: il_zc_nom_2y, title: "תשואה נומינלית - 2 שנים", short: "2Y", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZND_02Y_MA}}
+  - {id: il_zc_nom_3y, title: "תשואה נומינלית - 3 שנים", short: "3Y", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZND_03Y_MA}}
+  - {id: il_zc_nom_4y, title: "תשואה נומינלית - 4 שנים", short: "4Y", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZND_04Y_MA}}
+  - {id: il_zc_nom_5y, title: "תשואה נומינלית - 5 שנים", short: "5Y", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZND_05Y_MA}}
+  - {id: il_zc_nom_7y, title: "תשואה נומינלית - 7 שנים", short: "7Y", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZND_07Y_MA}}
+  - {id: il_zc_nom_10y, title: "תשואה נומינלית - 10 שנים", short: "ישראל 10Y", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZND_10Y_MA}, kpi: true, color: "#1f6feb"}
+  - {id: il_zc_nom_15y, title: "תשואה נומינלית - 15 שנים", short: "15Y", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZND_15Y_MA}}
+  - {id: il_zc_real_5y, title: "תשואה ריאלית - 5 שנים", short: "ריאלית 5Y", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZRD_05Y_MA}}
+  - {id: il_zc_real_10y, title: "תשואה ריאלית - 10 שנים", short: "ריאלית 10Y", category: financial, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: ZCM, code: ZC_TSB_ZRD_10Y_MA}}
   - {id: il_il_us_10y_spread, title: "פער תשואות 10 שנים ישראל-ארה\"ב", category: financial, region: IL, unit: "נ.ב.", decimals: 0, freq: M, source: derived, params: {op: sub, a: il_zc_nom_10y, b: us_10y, align: M}, scale: 100, notes: "ישראל: ממוצע חודשי אפס-קופון; ארה\"ב: סוף חודש"}
-  # ---- financial: FX & credit ----
+
+  - {id: il_usd_ils, title: "דולר-שקל (שער יציג)", short: "דולר/שקל", category: financial, region: IL, unit: "₪", decimals: 3, freq: D, source: boi, params: {flow: EXR, code: RER_USD_ILS}, kpi: true, color: "#d1242f"}
+  - {id: il_eur_ils, title: "אירו-שקל (שער יציג)", short: "אירו/שקל", category: financial, region: IL, unit: "₪", decimals: 3, freq: D, source: boi, params: {flow: EXR, code: RER_EUR_ILS}, color: "#8250df"}
+  - {id: il_gbp_ils, title: "לירה שטרלינג-שקל (שער יציג)", short: "ליש\"ט/שקל", category: financial, region: IL, unit: "₪", decimals: 3, freq: D, source: boi, params: {flow: EXR, code: RER_GBP_ILS}, color: "#2da44e"}
   - {id: il_neer, title: "שער החליפין הנומינלי האפקטיבי של השקל", category: financial, region: IL, unit: מדד, decimals: 1, freq: D, source: boi, params: {flow: EXR, code: NER_ILS_BSK_IDX}}
-  - {id: il_gbp_ils, title: "שער לירה שטרלינג-שקל", category: financial, region: IL, unit: "₪", decimals: 3, freq: D, source: boi, params: {flow: EXR, code: RER_GBP_ILS}}
   - {id: il_household_debt_gdp, title: "חוב משקי הבית לתוצר", category: financial, region: IL, unit: "%", decimals: 1, freq: Q, source: boi, params: {flow: DEBT_AGG, code: CRA_OUT_0204_R_GDP}}
 
-  # ---- real: activity ----
-  - {id: il_gdp_real_sa, title: "תוצר ריאלי (מנוכה עונתיות)", category: real, region: IL, unit: "מיליוני ₪", decimals: 0, freq: Q, source: boi, params: {flow: NA, code: GDP_Q_FP_SA}}
-  - {id: il_gdp_qoq_ann, title: "צמיחת התוצר - רבעוני במונחים שנתיים", short: צמיחה (רבעוני שנתי), category: real, region: IL, unit: "%", decimals: 1, freq: Q, source: boi, params: {flow: NA, code: GDP_Q_FP_SA_ANNPCH}, kpi: true}
-  - {id: il_gdp_yoy, title: "צמיחת התוצר - לעומת הרבעון המקביל", category: real, region: IL, unit: "%", decimals: 1, freq: Q, source: boi, params: {flow: NA, code: GDP_Q_FP_SA}, transform: yoy}
-  - {id: il_consumption_qoq_ann, title: "צריכה פרטית - רבעוני במונחים שנתיים", category: real, region: IL, unit: "%", decimals: 1, freq: Q, source: boi, params: {flow: NA, code: C_Q_FP_SA_ANNPCH}}
-  # ---- real: labour ----
-  - {id: il_unemployment, title: "שיעור האבטלה (15+, מנוכה עונתיות)", short: אבטלה, category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: LBM, code: UE_R_M_SA}, kpi: true}
-  - {id: il_unemployment_25_64, title: "שיעור האבטלה בגילי 25-64", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: LBM, code: UE_R_A25_64_M_SA}}
-  - {id: il_employment_25_64, title: "שיעור התעסוקה בגילי 25-64", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: LBM, code: EM_R_A25_64_M_SA}}
-  - {id: il_participation, title: "שיעור ההשתתפות בכוח העבודה", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: LBM, code: LF_R_M_SA}}
-  - {id: il_wage_yoy, title: "שכר ממוצע נומינלי - שינוי שנתי", category: real, region: IL, unit: "%", decimals: 1, freq: M, source: boi, params: {flow: LBM, code: AW_NO_FRN_M_SA}, transform: yoy}
-  - {id: il_job_openings, title: "משרות פנויות", category: real, region: IL, unit: "משרות", decimals: 0, freq: M, source: boi, params: {flow: LBM, code: LMS_JOB_OPENINGS_TOT_M_SA}}
-  # ---- real: fiscal ----
-  - {id: il_deficit_gdp, title: "גירעון הממשלה הרחבה (% תוצר)", category: real, region: IL, unit: "%", decimals: 1, freq: A, source: boi, params: {flow: PS, code: DEF_TOTAL_R_GDP_A}}
-  - {id: il_deficit_monthly, title: "גירעון הממשלה המרכזית - חודשי", category: real, region: IL, unit: "מיליארד ₪", decimals: 1, freq: M, source: boi, params: {flow: PS, code: OZAR_A5TZM_M}, scale: 0.000001}
+  # Equities (local currency)
+  - {id: il_ta125, title: "ת\"א-125", short: "ת\"א-125", category: financial, region: IL, unit: נק', decimals: 0, freq: D, source: yahoo, params: {symbol: "^TA125.TA"}, color: "#1f6feb"}
+  - {id: spx, title: "S&P 500", short: "S&P 500", category: financial, region: US, unit: נק', decimals: 0, freq: D, source: yahoo, params: {symbol: "^GSPC"}, kpi: true, color: "#d1242f"}
+  - {id: msci_world, title: "MSCI World", short: "MSCI World", category: financial, region: GLOBAL, unit: נק', decimals: 0, freq: D, source: yahoo, params: {symbol: "^990100-USD-STRD"}, color: "#2da44e"}
+  - {id: nasdaq, title: "נאסד\"ק", short: "נאסד\"ק", category: financial, region: US, unit: נק', decimals: 0, freq: D, source: yahoo, params: {symbol: "^IXIC"}}
+  - {id: stoxx50, title: "Euro Stoxx 50", short: "Euro Stoxx 50", category: financial, region: EA, unit: נק', decimals: 0, freq: D, source: yahoo, params: {symbol: "^STOXX50E"}}
 
-  # ---- housing ----
-  - {id: il_mortgage_rate_cpi_fixed, title: "ריבית משכנתא - צמודה קבועה", category: housing, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: BIR_MRTG_99, code: BNK_99034_LR_BIR_MRTG_1492}}
-  - {id: il_mortgage_rate_nis_fixed, title: "ריבית משכנתא - לא צמודה קבועה", short: ריבית משכנתא (קל"צ), category: housing, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: BIR_MRTG_99, code: BNK_99034_LR_BIR_MRTG_467}, kpi: true}
-  - {id: il_mortgage_volume, title: "היקף משכנתאות חדשות (מנוכה עונתיות)", short: משכנתאות חדשות, category: housing, region: IL, unit: "מיליארד ₪", decimals: 1, freq: M, source: boi, params: {flow: BIR_MRTG_99, code: BNK_99034_LM_BIR_MRTG_897_SA}, scale: 0.000001, kpi: true}
+  # =====================================================================
+  # FINANCIAL – Global
+  # =====================================================================
+  - {id: us_1m, title: "ארה\"ב 1 חודש", short: "1M", category: financial, region: US, unit: "%", decimals: 2, freq: D, source: treasury, params: {tenor: "1 Mo"}, start: 2002-01-01}
+  - {id: us_3m, title: "ארה\"ב 3 חודשים", short: "3M", category: financial, region: US, unit: "%", decimals: 2, freq: D, source: treasury, params: {tenor: "3 Mo"}}
+  - {id: us_6m, title: "ארה\"ב 6 חודשים", short: "6M", category: financial, region: US, unit: "%", decimals: 2, freq: D, source: treasury, params: {tenor: "6 Mo"}}
+  - {id: us_1y, title: "ארה\"ב שנה", short: "1Y", category: financial, region: US, unit: "%", decimals: 2, freq: D, source: treasury, params: {tenor: "1 Yr"}}
+  - {id: us_2y, title: "ארה\"ב 2 שנים", short: "2Y", category: financial, region: US, unit: "%", decimals: 2, freq: D, source: treasury, params: {tenor: "2 Yr"}}
+  - {id: us_3y, title: "ארה\"ב 3 שנים", short: "3Y", category: financial, region: US, unit: "%", decimals: 2, freq: D, source: treasury, params: {tenor: "3 Yr"}}
+  - {id: us_5y, title: "ארה\"ב 5 שנים", short: "5Y", category: financial, region: US, unit: "%", decimals: 2, freq: D, source: treasury, params: {tenor: "5 Yr"}}
+  - {id: us_7y, title: "ארה\"ב 7 שנים", short: "7Y", category: financial, region: US, unit: "%", decimals: 2, freq: D, source: treasury, params: {tenor: "7 Yr"}}
+  - {id: us_10y, title: "תשואת אג\"ח ארה\"ב 10 שנים", short: "ארה\"ב 10Y", category: financial, region: US, unit: "%", decimals: 2, freq: D, source: treasury, params: {tenor: "10 Yr"}, kpi: true, color: "#d1242f"}
+  - {id: us_20y, title: "ארה\"ב 20 שנים", short: "20Y", category: financial, region: US, unit: "%", decimals: 2, freq: D, source: treasury, params: {tenor: "20 Yr"}}
+  - {id: us_30y, title: "ארה\"ב 30 שנים", short: "30Y", category: financial, region: US, unit: "%", decimals: 2, freq: D, source: treasury, params: {tenor: "30 Yr"}}
+  - {id: de_10y, title: "אג\"ח גוש האירו AAA - 10 שנים", short: "אירופה 10Y", category: financial, region: EA, unit: "%", decimals: 2, freq: D, source: ecb, params: {flow: YC, key: B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y}, start: 2005-01-01, color: "#8250df"}
+
+  - {id: vix, title: "VIX - מדד הפחד", category: financial, region: US, unit: נק', decimals: 1, freq: D, source: yahoo, params: {symbol: "^VIX"}}
+  - {id: dxy, title: "מדד הדולר (DXY)", short: "DXY", category: financial, region: GLOBAL, unit: נק', decimals: 1, freq: D, source: yahoo, params: {symbol: "DX-Y.NYB"}}
+  - {id: eur_usd, title: "אירו-דולר", short: "אירו/דולר", category: financial, region: GLOBAL, unit: "$", decimals: 4, freq: D, source: ecb, params: {flow: EXR, key: D.USD.EUR.SP00.A}}
+  - {id: brent, title: "נפט ברנט", short: "ברנט", category: financial, region: GLOBAL, unit: "$", decimals: 1, freq: D, source: yahoo, params: {symbol: "BZ=F"}, start: 2008-01-01, kpi: true}
+  - {id: gold, title: "זהב", category: financial, region: GLOBAL, unit: "$", decimals: 0, freq: D, source: yahoo, params: {symbol: "GC=F"}}
+
+  # =====================================================================
+  # HOUSING
+  # =====================================================================
+  - {id: il_home_price_index, title: "מדד מחירי הדירות", category: housing, region: IL, unit: מדד, decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: REAL_ES_DF, code: IND_FLT_M}}
+  - {id: il_home_price_yoy, title: "מחירי דירות - שינוי שנתי", short: "מחירי דירות (שנתי)", category: housing, region: IL, unit: "%", decimals: 1, freq: M, source: boi, primary_source: 'הלמ"ס', params: {flow: REAL_ES_DF, code: IND_FLT_M}, transform: yoy, kpi: true, color: "#1f6feb"}
+  - {id: il_mortgage_rate_cpi_fixed, title: "ריבית משכנתא - צמודה קבועה", short: "צמודה קבועה", category: housing, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: BIR_MRTG_99, code: BNK_99034_LR_BIR_MRTG_1492}}
+  - {id: il_mortgage_rate_nis_fixed, title: "ריבית משכנתא - לא צמודה קבועה", short: "ריבית משכנתא (קל\"צ)", category: housing, region: IL, unit: "%", decimals: 2, freq: M, source: boi, params: {flow: BIR_MRTG_99, code: BNK_99034_LR_BIR_MRTG_467}, kpi: true}
+  - {id: il_mortgage_volume, title: "היקף משכנתאות חדשות (מנוכה עונתיות)", short: "משכנתאות חדשות", category: housing, region: IL, unit: "מיליארד ₪", decimals: 1, freq: M, source: boi, params: {flow: BIR_MRTG_99, code: BNK_99034_LM_BIR_MRTG_897_SA}, scale: 0.000001, kpi: true}
 
 charts:
-  # ===== monetary - Israel =====
-  - {id: c_il_rate, title: "ריבית בנק ישראל", category: monetary, region: IL, series: [il_policy_rate, il_real_policy_rate], type: line}
-  - {id: c_il_inflation, title: "אינפלציה מול יעד", category: monetary, region: IL, series: [il_cpi_yoy, il_core_cpi_yoy, il_infl_target_low, il_infl_target_high], type: line}
-  - {id: c_il_infl_components, title: "אינפלציה: דיור מול שאר המדד", category: monetary, region: IL, series: [il_cpi_housing_yoy, il_cpi_ex_housing_yoy], type: line}
-  - {id: c_il_cpi_mom, title: "מדד חודשי", category: monetary, region: IL, series: [il_cpi_mom], type: bar}
-  - {id: c_il_infl_exp, title: "ציפיות אינפלציה לשנה", category: monetary, region: IL, series: [il_infl_exp_1y, il_infl_exp_spf_1y, il_infl_exp_swap_1y], type: line}
-  - {id: c_il_infl_exp_long, title: "ציפיות אינפלציה ארוכות", category: monetary, region: IL, series: [il_infl_exp_5y, il_infl_exp_fwd_5_10], type: line}
-  - {id: c_il_implied, title: "מה השוק מתמחר לריבית", category: monetary, region: IL, series: [il_implied_rate_gap], type: bar}
-  - {id: c_il_money, title: "מצרפים כספיים", category: monetary, region: IL, series: [il_m1_yoy, il_broad_money_yoy, il_monetary_base_yoy], type: line}
-  - {id: c_il_cpi_cbs, title: "מדד המחירים לצרכן - רמה (הלמ\"ס)", category: monetary, region: IL, series: [il_cpi_cbs], type: line}
-  # ===== monetary - global =====
-  - {id: c_global_rates, title: "ריביות בנקים מרכזיים", category: monetary, region: GLOBAL, series: [il_policy_rate, us_policy_rate, ea_policy_rate, gb_policy_rate, jp_policy_rate], type: line}
-  - {id: c_global_inflation, title: "אינפלציה בעולם", category: monetary, region: GLOBAL, series: [il_cpi_yoy, us_cpi_yoy, ea_hicp_yoy, gb_cpi_yoy], type: line}
-  # ===== financial - Israel =====
-  - {id: c_il_curve, title: "תשואות אג\"ח ממשלתיות נומינליות", category: financial, region: IL, series: [il_zc_nom_1y, il_zc_nom_2y, il_zc_nom_5y, il_zc_nom_10y], type: line}
-  - {id: c_il_real_yields, title: "תשואות ריאליות", category: financial, region: IL, series: [il_zc_real_5y, il_zc_real_10y], type: line}
-  - {id: c_il_slope, title: "שיפוע העקום ופער מול ארה\"ב", category: financial, region: IL, series: [il_curve_10y_2y, il_il_us_10y_spread], type: line}
-  - {id: c_il_fx, title: "שערי חליפין מול השקל", category: financial, region: IL, series: [il_usd_ils, il_eur_ils, il_gbp_ils], type: line}
-  - {id: c_il_neer, title: "שער החליפין האפקטיבי", category: financial, region: IL, series: [il_neer], type: line}
-  - {id: c_il_ta125, title: "ת\"א-125", category: financial, region: IL, series: [il_ta125], type: line}
-  - {id: c_il_hh_debt, title: "חוב משקי הבית לתוצר", category: financial, region: IL, series: [il_household_debt_gdp], type: line}
-  - {id: c_us_curve, title: "תשואות אג\"ח ארה\"ב", category: financial, region: US, series: [us_3m, us_2y, us_10y], type: line}
-  - {id: c_us_spread, title: "מרווח 10Y-2Y בארה\"ב", category: financial, region: US, series: [us_10y_2y_spread], type: area}
-  - {id: c_eu_10y, title: "אג\"ח 10 שנים: ארה\"ב מול אירופה", category: financial, region: GLOBAL, series: [us_10y, de_10y], type: line}
-  - {id: c_equities, title: "מדדי מניות", category: financial, region: GLOBAL, series: [spx, nasdaq, stoxx50], type: line}
-  - {id: c_vix, title: "VIX", category: financial, region: US, series: [vix], type: line}
-  - {id: c_dxy, title: "מדד הדולר ואירו-דולר", category: financial, region: GLOBAL, series: [dxy, eur_usd], type: line}
-  - {id: c_commodities, title: "סחורות: נפט וזהב", category: financial, region: GLOBAL, series: [brent, gold], type: line}
-  # ===== housing =====
-  - {id: c_home_prices, title: "מדד מחירי הדירות", category: housing, region: IL, series: [il_home_price_index], type: line}
-  - {id: c_home_prices_yoy, title: "מחירי דירות מול סעיף הדיור במדד (שינוי שנתי)", category: housing, region: IL, series: [il_home_price_yoy, il_cpi_housing_yoy], type: line}
-  - {id: c_mortgage_rates, title: "ריביות משכנתא חדשות", category: housing, region: IL, series: [il_mortgage_rate_nis_fixed, il_mortgage_rate_cpi_fixed, il_policy_rate], type: line}
-  - {id: c_mortgage_volume, title: "היקף משכנתאות חדשות", category: housing, region: IL, series: [il_mortgage_volume], type: bar}
-  # ===== real =====
-  - {id: c_gdp_growth, title: "צמיחת התוצר", category: real, region: IL, series: [il_gdp_qoq_ann, il_gdp_yoy], type: bar}
-  - {id: c_gdp_level, title: "תוצר ריאלי", category: real, region: IL, series: [il_gdp_real_sa], type: line}
-  - {id: c_consumption, title: "צריכה פרטית", category: real, region: IL, series: [il_consumption_qoq_ann], type: bar}
-  - {id: c_gdp_annual, title: "צמיחה שנתית (World Bank)", category: real, region: IL, series: [il_gdp_growth_annual], type: bar}
-  - {id: c_unemployment, title: "אבטלה", category: real, region: IL, series: [il_unemployment, il_unemployment_25_64], type: line}
-  - {id: c_employment, title: "תעסוקה והשתתפות", category: real, region: IL, series: [il_employment_25_64, il_participation], type: line}
-  - {id: c_wages, title: "שכר ממוצע - שינוי שנתי", category: real, region: IL, series: [il_wage_yoy], type: line}
-  - {id: c_job_openings, title: "משרות פנויות", category: real, region: IL, series: [il_job_openings], type: line}
-  - {id: c_deficit, title: "גירעון הממשלה הרחבה", category: real, region: IL, series: [il_deficit_gdp], type: bar}
-  - {id: c_deficit_monthly, title: "גירעון חודשי - ממשלה מרכזית", category: real, region: IL, series: [il_deficit_monthly], type: bar}
+  # ===== REAL =====
+  - {id: c_gdp_growth, title: "צמיחת התוצר - רבעוני במונחים שנתיים", subtitle: "שיעור שינוי רבעוני מנוכה עונתיות, במונחים שנתיים", category: real, region: IL, type: bar, series: [il_gdp_qoq_ann, il_gdp_bs_qoq_ann]}
+  - {id: c_gdp_annual, title: "צמיחת התוצר - שנתי", category: real, region: IL, type: bar, series: [il_gdp_annual, il_gdp_bs_annual]}
+  - {id: c_consumption, title: "צריכה פרטית", category: real, region: IL, type: bar, series: [il_consumption_qoq_ann]}
+  - {id: c_unemployment, title: "שיעור האבטלה", category: real, region: IL, type: line, series: [il_unemployment, il_unemployment_25_64]}
+  - {id: c_employment, title: "שיעור התעסוקה", category: real, region: IL, type: line, series: [il_employment, il_employment_25_64]}
+  - {id: c_participation, title: "שיעור ההשתתפות בכוח העבודה", category: real, region: IL, type: line, series: [il_participation, il_participation_25_64]}
+  - {id: c_wages, title: "שכר ממוצע למשרת שכיר", subtitle: "3 החודשים האחרונים לעומת 3 החודשים המקבילים אשתקד, נומינלי, מנוכה עונתיות", category: real, region: IL, type: line, series: [il_wage_total_3m, il_wage_business_3m, il_wage_hitech_3m, il_wage_public_3m]}
+  - {id: c_job_openings, title: "משרות פנויות", category: real, region: IL, type: line, series: [il_job_openings]}
+  - {id: c_deficit, title: "גירעון הממשלה ב-12 החודשים האחרונים (% תוצר)", subtitle: "ממשלה מרכזית ללא מתן אשראי, ביחס לתוצר הנומינלי של 4 הרבעונים האחרונים שפורסמו", category: real, region: IL, type: area, series: [il_deficit_12m_gdp]}
+  - {id: c_deficit_gg, title: "גירעון הממשלה הרחבה - שנתי (% תוצר)", category: real, region: IL, type: bar, series: [il_deficit_gg_annual]}
+
+  # ===== MONETARY – Israel =====
+  - {id: c_il_rate, title: "ריבית בנק ישראל וריבית ריאלית", subtitle: "ריבית ריאלית ex-ante = ריבית בנק ישראל פחות ציפיות האינפלציה ל-12 חודשים משוק ההון. תשואה ריאלית לשנה = אג\"ח ממשלתיות צמודות (אפס-קופון)", category: monetary, region: IL, type: line, series: [il_policy_rate, il_real_policy_rate, il_zc_real_1y]}
+  - {id: c_il_implied, title: "תמחור השוק לריבית בנק ישראל", subtitle: "מחושב מעקום האפס-קופון הנומינלי (ממוצע חודשי). כולל פרמיית סיכון קטנה, ולכן קירוב בלבד", category: monetary, region: IL, type: line, series: [il_policy_rate_m, il_implied_avg_12m, il_implied_fwd_1y1y]}
+  - {id: c_il_inflation, title: "אינפלציה מול היעד", category: monetary, region: IL, type: line, series: [il_cpi_yoy, il_core_cpi_yoy, il_infl_target_low, il_infl_target_high]}
+  - {id: c_il_infl_components, title: "אינפלציה: דיור מול שאר המדד", category: monetary, region: IL, type: line, series: [il_cpi_housing_yoy, il_cpi_ex_housing_yoy, il_infl_target_low, il_infl_target_high]}
+  - {id: c_il_cpi_mom, title: "מדד חודשי", category: monetary, region: IL, type: bar, series: [il_cpi_mom]}
+  - {id: c_il_infl_exp, title: "ציפיות אינפלציה ל-12 החודשים הקרובים", category: monetary, region: IL, type: line, series: [il_infl_exp_1y, il_infl_exp_spf_1y, il_infl_exp_swap_1y, il_infl_target_low, il_infl_target_high]}
+  - {id: c_il_infl_exp_fwd, title: "ציפיות אינפלציה לטווחים ארוכים (פורוורד, שוק ההון)", category: monetary, region: IL, type: line, series: [il_infl_exp_fwd_1_2, il_infl_exp_fwd_2_3, il_infl_exp_fwd_5_10, il_infl_target_low, il_infl_target_high]}
+  - {id: c_il_money, title: "מצרפים כספיים", category: monetary, region: IL, type: line, series: [il_m1_yoy, il_broad_money_yoy, il_monetary_base_yoy]}
+  # ===== MONETARY – Global =====
+  - {id: c_global_rates, title: "ריביות בנקים מרכזיים", category: monetary, region: GLOBAL, type: line, series: [il_policy_rate, us_policy_rate, ea_policy_rate, gb_policy_rate, jp_policy_rate]}
+  - {id: c_global_inflation, title: "אינפלציה - השוואה בינלאומית (OECD)", subtitle: "מדד המחירים לצרכן, שינוי ב-12 חודשים. החציון מחושב על מדינות ה-OECD המדווחות", category: monetary, region: GLOBAL, type: line, series: [oecd_cpi_il, oecd_cpi_us, oecd_cpi_ea, oecd_cpi_median]}
+
+  # ===== FINANCIAL – Israel =====
+  - {id: c_curves, title: "עקום התשואות הנומינלי: ישראל וארה\"ב", subtitle: "ישראל: אפס-קופון, ממוצע חודשי (בנק ישראל). ארה\"ב: תשואות אג\"ח ממשלתיות יומיות. קו מקווקו = לפני שנה", category: financial, region: IL, type: curve, compare_years_ago: 1,
+     series: [il_zc_nom_1y, il_zc_nom_2y, il_zc_nom_3y, il_zc_nom_4y, il_zc_nom_5y, il_zc_nom_7y, il_zc_nom_10y, il_zc_nom_15y, us_3m, us_6m, us_1y, us_2y, us_3y, us_5y, us_7y, us_10y, us_20y, us_30y],
+     curves: [{label: "ישראל", series: [il_zc_nom_1y, il_zc_nom_2y, il_zc_nom_3y, il_zc_nom_4y, il_zc_nom_5y, il_zc_nom_7y, il_zc_nom_10y, il_zc_nom_15y], tenors: [1, 2, 3, 4, 5, 7, 10, 15]},
+              {label: "ארה\"ב", series: [us_3m, us_6m, us_1y, us_2y, us_3y, us_5y, us_7y, us_10y, us_20y, us_30y], tenors: [0.25, 0.5, 1, 2, 3, 5, 7, 10, 20, 30]}]}
+  - {id: c_il_curve_ts, title: "תשואות אג\"ח ממשלתיות נומינליות בישראל", category: financial, region: IL, type: line, series: [il_zc_nom_1y, il_zc_nom_2y, il_zc_nom_5y, il_zc_nom_10y]}
+  - {id: c_il_real_yields, title: "תשואות ריאליות בישראל", category: financial, region: IL, type: line, series: [il_zc_real_5y, il_zc_real_10y]}
+  - {id: c_il_us_spread, title: "פער תשואות 10 שנים ישראל-ארה\"ב", category: financial, region: IL, type: line, series: [il_il_us_10y_spread]}
+  - {id: c_il_fx, title: "שערי חליפין מול השקל", category: financial, region: IL, type: line, series: [il_usd_ils, il_eur_ils, il_gbp_ils]}
+  - {id: c_il_neer, title: "שער החליפין האפקטיבי של השקל", category: financial, region: IL, type: line, series: [il_neer]}
+  - {id: c_equities_rebased, title: "מדדי מניות - ממודד (100 = נקודת ההתחלה)", subtitle: "במטבע מקומי: ת\"א-125 בשקלים, S&P 500 ו-MSCI World בדולרים", category: financial, region: IL, type: rebased, series: [il_ta125, spx, msci_world]}
+  - {id: c_equities_return, title: "תשואת מדדי מניות מתחילת התקופה", subtitle: "במטבע מקומי", category: financial, region: IL, type: period_return, series: [il_ta125, spx, msci_world]}
+  - {id: c_il_hh_debt, title: "חוב משקי הבית לתוצר", category: financial, region: IL, type: line, series: [il_household_debt_gdp]}
+  # ===== FINANCIAL – Global =====
+  - {id: c_us_curve_ts, title: "תשואות אג\"ח ארה\"ב", category: financial, region: US, type: line, series: [us_3m, us_2y, us_10y]}
+  - {id: c_eu_10y, title: "אג\"ח 10 שנים: ארה\"ב מול אירופה", category: financial, region: GLOBAL, type: line, series: [us_10y, de_10y]}
+  - {id: c_equities, title: "מדדי מניות בעולם", category: financial, region: GLOBAL, type: rebased, series: [spx, nasdaq, stoxx50, msci_world]}
+  - {id: c_vix, title: "VIX", category: financial, region: US, type: line, series: [vix]}
+  - {id: c_dxy, title: "מדד הדולר ואירו-דולר", category: financial, region: GLOBAL, type: line, series: [dxy, eur_usd]}
+  - {id: c_commodities, title: "סחורות: נפט וזהב", category: financial, region: GLOBAL, type: line, series: [brent, gold]}
+
+  # ===== HOUSING =====
+  - {id: c_home_prices, title: "מדד מחירי הדירות", category: housing, region: IL, type: line, series: [il_home_price_index]}
+  - {id: c_home_prices_yoy, title: "מחירי דירות מול סעיף הדיור במדד (שינוי שנתי)", category: housing, region: IL, type: line, series: [il_home_price_yoy, il_cpi_housing_yoy]}
+  - {id: c_mortgage_rates, title: "ריביות משכנתא חדשות", category: housing, region: IL, type: line, series: [il_mortgage_rate_nis_fixed, il_mortgage_rate_cpi_fixed, il_policy_rate]}
+  - {id: c_mortgage_volume, title: "היקף משכנתאות חדשות", category: housing, region: IL, type: line, series: [il_mortgage_volume]}

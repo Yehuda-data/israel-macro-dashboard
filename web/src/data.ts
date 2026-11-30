@@ -21,7 +21,9 @@ export function loadCatalog(): Promise<Catalog> {
 export function loadSeries(id: string): Promise<Point[]> {
   let p = seriesCache.get(id);
   if (!p) {
-    p = fetch(`./data/series/${encodeURIComponent(id)}.json`)
+    // Version series files by catalog generation time so browsers never mix fresh catalog with stale data.
+    p = loadCatalog()
+      .then((c) => fetch(`./data/series/${encodeURIComponent(id)}.json?v=${encodeURIComponent(c.generated_at)}`))
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json() as Promise<SeriesFile>;
