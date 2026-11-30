@@ -270,7 +270,30 @@ def fetch_oecd_cpi(params: dict, start: str) -> list[tuple[str, float]]:
     return out
 
 
+def fetch_cbs_series(params: dict, start: str) -> list[tuple[str, float]]:
+    """CBS time-series API by series id. Quarterly periods (labelled by the quarter's last month) map to quarter start."""
+    url = (f"https://apis.cbs.gov.il/series/data/list?id={params['id']}&format=json&download=false"
+           f"&startPeriod={start[5:7]}-{start[:4]}&PageSize=1000")
+    out = []
+    while url:
+        js = http_get(url, timeout=90).json()
+        for s in js["DataSet"]["Series"]:
+            quarterly = s.get("time", {}).get("value") == 2
+            for o in s.get("obs", []):
+                if (v := _to_float(o.get("Value"))) is None:
+                    continue
+                y, m = int(o["TimePeriod"][:4]), int(o["TimePeriod"][5:7])
+                if quarterly:
+                    m = (m - 1) // 3 * 3 + 1
+                out.append((f"{y}-{m:02d}-01", v))
+        url = js["DataSet"].get("paging", {}).get("next_url")
+    if not out:
+        raise FetchError("No observations returned")
+    return sorted(set(out))
+
+
 FETCHERS = {
+    "cbs_series": fetch_cbs_series,
     "oecd_cpi": fetch_oecd_cpi,
     "oecd": fetch_oecd,
     "bls": fetch_bls,
@@ -294,6 +317,7 @@ SOURCE_LABELS = {
     "worldbank": "World Bank",
     "fred": "FRED",
     "cbs_price": 'הלמ"ס',
+    "cbs_series": 'הלמ"ס',
     "eurostat": "Eurostat",
     "oecd": "OECD",
     "oecd_cpi": "OECD",

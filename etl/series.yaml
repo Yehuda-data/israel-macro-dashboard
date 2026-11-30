@@ -37,6 +37,10 @@ series:
   # =====================================================================
   - {id: il_gdp_qoq_ann, title: "תוצר - שיעור שינוי רבעוני במונחים שנתיים", short: "תוצר", category: real, region: IL, unit: "%", decimals: 1, freq: Q, source: boi, primary_source: 'הלמ"ס', params: {flow: NA, code: GDP_Q_FP_SA_ANNPCH}, kpi: true, color: "#1f6feb"}
   - {id: il_gdp_bs_qoq_ann, title: "תוצר המגזר העסקי - שיעור שינוי רבעוני במונחים שנתיים", short: "תוצר עסקי", category: real, region: IL, unit: "%", decimals: 1, freq: Q, source: boi, primary_source: 'הלמ"ס', params: {flow: NA, code: GDP_BS_Q_FP_SA_ANNPCH}, color: "#f0883e"}
+  # GDP net of adjustments for production abroad (CBS series API; levels, SA chained 2020 prices)
+  - {id: il_gdp_ex_abroad_qoq_ann, title: "תוצר בניכוי התאמות ייצור בחו\"ל - רבעוני במונחים שנתיים", short: "תוצר בניכוי ייצור בחו\"ל", category: real, region: IL, unit: "%", decimals: 1, freq: Q, source: cbs_series, params: {id: 668011}, start: 1995-01-01, transform: annualized_qoq, color: "#2da44e"}
+  - {id: il_gdp_bs_ex_abroad_qoq_ann, title: "תוצר עסקי בניכוי התאמות ייצור בחו\"ל - רבעוני במונחים שנתיים", short: "תוצר עסקי בניכוי ייצור בחו\"ל", category: real, region: IL, unit: "%", decimals: 1, freq: Q, source: cbs_series, params: {id: 668005}, start: 1995-01-01, transform: annualized_qoq, color: "#8250df"}
+  - {id: il_gdp_ex_abroad_annual, title: "צמיחת התוצר בניכוי התאמות ייצור בחו\"ל - שנתי", short: "תוצר בניכוי ייצור בחו\"ל", category: real, region: IL, unit: "%", decimals: 1, freq: A, source: cbs_series, params: {id: 668007}, start: 1995-01-01, transform: mom, color: "#2da44e"}
   - {id: il_gdp_annual, title: "צמיחת התוצר - שנתי", short: "תוצר", category: real, region: IL, unit: "%", decimals: 1, freq: A, source: boi, primary_source: 'הלמ"ס', params: {flow: NA, code: BI_PCT_GDP_A_FP}, start: 1996-01-01, color: "#1f6feb"}
   - {id: il_gdp_bs_annual, title: "צמיחת תוצר המגזר העסקי - שנתי", short: "תוצר עסקי", category: real, region: IL, unit: "%", decimals: 1, freq: A, source: boi, primary_source: 'הלמ"ס', params: {flow: NA, code: BI_PCT_GDP_BS_A_FP}, start: 1996-01-01, color: "#f0883e"}
   - {id: il_consumption_qoq_ann, title: "צריכה פרטית - שיעור שינוי רבעוני במונחים שנתיים", category: real, region: IL, unit: "%", decimals: 1, freq: Q, source: boi, primary_source: 'הלמ"ס', params: {flow: NA, code: C_Q_FP_SA_ANNPCH}}
@@ -168,8 +172,9 @@ series:
 
 charts:
   # ===== REAL =====
-  - {id: c_gdp_growth, title: "צמיחת התוצר - רבעוני במונחים שנתיים", subtitle: "שיעור שינוי רבעוני מנוכה עונתיות, במונחים שנתיים", category: real, region: IL, type: bar, series: [il_gdp_qoq_ann, il_gdp_bs_qoq_ann]}
-  - {id: c_gdp_annual, title: "צמיחת התוצר - שנתי", category: real, region: IL, type: bar, series: [il_gdp_annual, il_gdp_bs_annual]}
+  - {id: c_gdp_growth, title: "צמיחת התוצר - רבעוני במונחים שנתיים", subtitle: "שיעור שינוי רבעוני מנוכה עונתיות, במונחים שנתיים. בניכוי ייצור בחו\"ל: חישוב משיעור השינוי בסדרת הרמות של הלמ\"ס", category: real, region: IL, type: bar, series: [il_gdp_qoq_ann, il_gdp_ex_abroad_qoq_ann]}
+  - {id: c_gdp_bs_growth, title: "צמיחת תוצר המגזר העסקי - רבעוני במונחים שנתיים", category: real, region: IL, type: bar, series: [il_gdp_bs_qoq_ann, il_gdp_bs_ex_abroad_qoq_ann]}
+  - {id: c_gdp_annual, title: "צמיחת התוצר - שנתי", category: real, region: IL, type: bar, series: [il_gdp_annual, il_gdp_ex_abroad_annual, il_gdp_bs_annual]}
   - {id: c_consumption, title: "צריכה פרטית", category: real, region: IL, type: bar, series: [il_consumption_qoq_ann]}
   - {id: c_unemployment, title: "שיעור האבטלה", category: real, region: IL, type: line, series: [il_unemployment, il_unemployment_25_64]}
   - {id: c_employment, title: "שיעור התעסוקה", category: real, region: IL, type: line, series: [il_employment, il_employment_25_64]}

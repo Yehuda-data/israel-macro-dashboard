@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T18:36:14+00:00",
+ "generated_at": "2026-11-30T18:42:51+00:00",
  "categories": [
   {
    "id": "real",
@@ -22,13 +22,24 @@
   {
    "id": "c_gdp_growth",
    "title": "צמיחת התוצר - רבעוני במונחים שנתיים",
-   "subtitle": "שיעור שינוי רבעוני מנוכה עונתיות, במונחים שנתיים",
+   "subtitle": "שיעור שינוי רבעוני מנוכה עונתיות, במונחים שנתיים. בניכוי ייצור בחו\"ל: חישוב משיעור השינוי בסדרת הרמות של הלמ\"ס",
    "category": "real",
    "region": "IL",
    "type": "bar",
    "series": [
     "il_gdp_qoq_ann",
-    "il_gdp_bs_qoq_ann"
+    "il_gdp_ex_abroad_qoq_ann"
+   ]
+  },
+  {
+   "id": "c_gdp_bs_growth",
+   "title": "צמיחת תוצר המגזר העסקי - רבעוני במונחים שנתיים",
+   "category": "real",
+   "region": "IL",
+   "type": "bar",
+   "series": [
+    "il_gdp_bs_qoq_ann",
+    "il_gdp_bs_ex_abroad_qoq_ann"
    ]
   },
   {
@@ -39,6 +50,7 @@
    "type": "bar",
    "series": [
     "il_gdp_annual",
+    "il_gdp_ex_abroad_annual",
     "il_gdp_bs_annual"
    ]
   },
@@ -592,6 +604,72 @@
    "prev_date": "2026-04-01",
    "outdated": false,
    "updated_at": "2026-11-30T18:36:14+00:00"
+  },
+  "il_gdp_ex_abroad_qoq_ann": {
+   "id": "il_gdp_ex_abroad_qoq_ann",
+   "title": "תוצר בניכוי התאמות ייצור בחו\"ל - רבעוני במונחים שנתיים",
+   "short": "תוצר בניכוי ייצור בחו\"ל",
+   "category": "real",
+   "region": "IL",
+   "unit": "%",
+   "freq": "Q",
+   "decimals": 1,
+   "color": "#2da44e",
+   "source": "cbs_series",
+   "source_label": "הלמ\"ס",
+   "status": "ok",
+   "count": 54,
+   "first_date": "2013-04-01",
+   "last_date": "2026-07-01",
+   "last_value": 3.97001,
+   "prev_value": 10.6652,
+   "prev_date": "2026-04-01",
+   "outdated": false,
+   "updated_at": "2026-11-30T18:42:51+00:00"
+  },
+  "il_gdp_bs_ex_abroad_qoq_ann": {
+   "id": "il_gdp_bs_ex_abroad_qoq_ann",
+   "title": "תוצר עסקי בניכוי התאמות ייצור בחו\"ל - רבעוני במונחים שנתיים",
+   "short": "תוצר עסקי בניכוי ייצור בחו\"ל",
+   "category": "real",
+   "region": "IL",
+   "unit": "%",
+   "freq": "Q",
+   "decimals": 1,
+   "color": "#8250df",
+   "source": "cbs_series",
+   "source_label": "הלמ\"ס",
+   "status": "ok",
+   "count": 54,
+   "first_date": "2013-04-01",
+   "last_date": "2026-07-01",
+   "last_value": 5.32373,
+   "prev_value": 10.0901,
+   "prev_date": "2026-04-01",
+   "outdated": false,
+   "updated_at": "2026-11-30T18:42:51+00:00"
+  },
+  "il_gdp_ex_abroad_annual": {
+   "id": "il_gdp_ex_abroad_annual",
+   "title": "צמיחת התוצר בניכוי התאמות ייצור בחו\"ל - שנתי",
+   "short": "תוצר בניכוי ייצור בחו\"ל",
+   "category": "real",
+   "region": "IL",
+   "unit": "%",
+   "freq": "A",
+   "decimals": 1,
+   "color": "#2da44e",
+   "source": "cbs_series",
+   "source_label": "הלמ\"ס",
+   "status": "ok",
+   "count": 30,
+   "first_date": "1996-01-01",
+   "last_date": "2025-01-01",
+   "last_value": 2.11063,
+   "prev_value": 1.30525,
+   "prev_date": "2024-01-01",
+   "outdated": false,
+   "updated_at": "2026-11-30T18:42:51+00:00"
   },
   "il_gdp_annual": {
    "id": "il_gdp_annual",
@@ -2468,10 +2546,10 @@
    "first_date": "2000-12-01",
    "last_date": "2026-10-01",
    "last_value": 3.33016,
-   "prev_value": 3.19336,
+   "prev_value": 3.19335,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-11-30T18:36:14+00:00"
+   "updated_at": "2026-11-30T18:42:51+00:00"
   },
   "il_real_policy_rate": {
    "id": "il_real_policy_rate",
@@ -2494,7 +2572,7 @@
    "prev_value": 1.67532,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-11-30T18:36:14+00:00"
+   "updated_at": "2026-11-30T18:42:51+00:00"
   },
   "il_policy_rate_m": {
    "id": "il_policy_rate_m",
@@ -2516,7 +2594,7 @@
    "prev_value": 3.25,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-11-30T18:36:14+00:00"
+   "updated_at": "2026-11-30T18:42:51+00:00"
   },
   "il_implied_avg_12m": {
    "id": "il_implied_avg_12m",
@@ -2538,7 +2616,7 @@
    "prev_value": 3.1889,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-11-30T18:36:14+00:00"
+   "updated_at": "2026-11-30T18:42:51+00:00"
   },
   "il_implied_fwd_1y1y": {
    "id": "il_implied_fwd_1y1y",
@@ -2558,10 +2636,10 @@
    "first_date": "2008-01-01",
    "last_date": "2026-10-01",
    "last_value": 3.78517,
-   "prev_value": 3.71971,
+   "prev_value": 3.71972,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-11-30T18:36:14+00:00"
+   "updated_at": "2026-11-30T18:42:51+00:00"
   },
   "il_il_us_10y_spread": {
    "id": "il_il_us_10y_spread",
@@ -2578,11 +2656,11 @@
    "count": 226,
    "first_date": "2008-01-01",
    "last_date": "2026-10-01",
-   "last_value": -70.2107,
+   "last_value": -70.211,
    "prev_value": -122.87,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-11-30T18:36:14+00:00"
+   "updated_at": "2026-11-30T18:42:51+00:00"
   }
  }
 }
