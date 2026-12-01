@@ -513,7 +513,330 @@ section + section .section-title {
   text-align: center;
 }
 
+/* Calendar */
+:root {
+  --cat-rate: #b91c1c;
+  --cat-rate-bg: #fee2e2;
+  --cat-infl: #c2410c;
+  --cat-infl-bg: #ffedd5;
+  --cat-empl: #047857;
+  --cat-empl-bg: #d1fae5;
+  --cat-gdp: #6d28d9;
+  --cat-gdp-bg: #ede9fe;
+  --cat-pce: #0e7490;
+  --cat-pce-bg: #cffafe;
+  --cat-other: #4b5563;
+  --cat-other-bg: #e5e7eb;
+}
+:root[data-theme='dark'] {
+  --cat-rate: #fca5a5;
+  --cat-rate-bg: #4c1d1d;
+  --cat-infl: #fdba74;
+  --cat-infl-bg: #43260f;
+  --cat-empl: #6ee7b7;
+  --cat-empl-bg: #11352a;
+  --cat-gdp: #c4b5fd;
+  --cat-gdp-bg: #2e2350;
+  --cat-pce: #67e8f9;
+  --cat-pce-bg: #123540;
+  --cat-other: #d1d5db;
+  --cat-other-bg: #2b3442;
+}
+.cat-rate_decision { --c: var(--cat-rate); --cbg: var(--cat-rate-bg); }
+.cat-inflation { --c: var(--cat-infl); --cbg: var(--cat-infl-bg); }
+.cat-employment { --c: var(--cat-empl); --cbg: var(--cat-empl-bg); }
+.cat-gdp { --c: var(--cat-gdp); --cbg: var(--cat-gdp-bg); }
+.cat-pce { --c: var(--cat-pce); --cbg: var(--cat-pce-bg); }
+.cat-other { --c: var(--cat-other); --cbg: var(--cat-other-bg); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cal-card {
+  padding: 14px 16px;
+}
+.cal-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip:hover {
+  color: var(--text);
+}
+.chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.chip.cat-chip.active {
+  background: var(--cbg);
+  border-color: var(--c);
+  color: var(--c);
+}
+.cal-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.cal-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.cal-toggle input {
+  accent-color: var(--accent);
+}
+
+.cal-day {
+  margin-top: 14px;
+}
+.cal-day-head {
+  font-size: 0.95rem;
+  margin: 0 0 6px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cal-day.today .cal-day-head {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.cal-rel {
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 0.75rem;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+.cal-day.past .cal-day-head,
+.cal-row.past {
+  opacity: 0.55;
+}
+.cal-list,
+.week-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cal-row {
+  display: grid;
+  grid-template-columns: 3.2em 7.5em 7.5em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border-inline-start: 3px solid transparent;
+  font-size: 0.9rem;
+}
+.cal-row + .cal-row {
+  margin-top: 2px;
+}
+.cal-row:hover {
+  background: var(--surface-2);
+}
+.cal-row.imp-3 .cal-title {
+  font-weight: 700;
+}
+.cal-row.is-rate {
+  border-inline-start-color: var(--cat-rate);
+  background: color-mix(in srgb, var(--cat-rate-bg) 55%, transparent);
+}
+.cal-row.is-rate .cal-title {
+  font-weight: 700;
+}
+.cal-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: end;
+}
+.cal-country {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+.cal-flag {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.cal-cat {
+  display: inline-block;
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--c);
+  background: var(--cbg);
+  white-space: nowrap;
+}
+.cal-cat.cat-rate_decision {
+  color: #fff;
+  background: var(--cat-rate);
+}
+:root[data-theme='dark'] .cal-cat.cat-rate_decision {
+  color: #1f0a0a;
+}
+.cal-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cal-title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.cal-title a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+.cal-tentative {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.85em;
+}
+.cal-source {
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.cal-foot {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cal-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.cal-source-err {
+  color: var(--neg);
+  overflow-wrap: anywhere;
+}
+
+/* Overview "week ahead" */
+.week-card {
+  margin-top: 20px;
+  padding: 12px 16px;
+}
+.week-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.week-head .section-title {
+  margin: 0 0 6px;
+}
+.week-link {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.week-link:hover {
+  text-decoration: underline;
+}
+.week-row {
+  display: grid;
+  grid-template-columns: 3.6em 3.2em 1.6em minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 5px 4px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+.week-row:last-child {
+  border-bottom: none;
+}
+.week-row.is-rate .cal-title {
+  font-weight: 700;
+  color: var(--cat-rate);
+}
+.week-date {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.week-card .empty {
+  padding: 8px 0;
+}
+
 @media (max-width: 640px) {
+  .cal-card {
+    padding: 10px;
+  }
+  .cal-row {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      'time country cat'
+      'title title title'
+      'source source source';
+    padding: 8px 6px;
+  }
+  .cal-row .cal-time {
+    grid-area: time;
+    text-align: start;
+  }
+  .cal-row .cal-time:empty {
+    display: none;
+  }
+  .cal-row .cal-country {
+    grid-area: country;
+  }
+  .cal-row .cal-cat {
+    grid-area: cat;
+  }
+  .cal-row .cal-title {
+    grid-area: title;
+  }
+  .cal-row .cal-source {
+    grid-area: source;
+    white-space: normal;
+  }
+  .week-card {
+    padding: 10px 12px;
+  }
   .app {
     padding: 0 10px;
   }

@@ -216,7 +216,7 @@ charts:
   - {id: c_equities, title: "מדדי מניות בעולם", category: financial, region: GLOBAL, type: rebased, series: [spx, nasdaq, stoxx50, msci_world]}
   - {id: c_vix, title: "VIX", category: financial, region: US, type: line, series: [vix]}
   - {id: c_dxy, title: "מדד הדולר ואירו-דולר", category: financial, region: GLOBAL, type: line, series: [dxy, eur_usd]}
-  - {id: c_commodities, title: "סחורות: נפט וזהב", category: financial, region: GLOBAL, type: line, series: [brent, gold]}
+  - {id: c_commodities, title: "סחורות: נפט וזהב", subtitle: "ברנט בציר הימני, זהב בציר השמאלי", category: financial, region: GLOBAL, type: line, series: [brent, gold], right_axis: [brent]}
 
   # ===== HOUSING =====
   - {id: c_home_prices, title: "מדד מחירי הדירות", category: housing, region: IL, type: line, series: [il_home_price_index]}

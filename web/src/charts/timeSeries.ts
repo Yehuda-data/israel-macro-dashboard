@@ -82,8 +82,17 @@ export interface VisibleSeries {
   pts: Point[];
 }
 
-/** Classic time-series chart (line / bar / area); a second y-axis is used when units differ. */
-export function buildTimeSeriesOption(ctx: BuildContext, type: ChartType, range: RangeId) {
+function axisTitle(metas: SeriesMeta[]): string {
+  const names = metas.map((m) => m.short || m.title).join(', ');
+  const units = [...new Set(metas.map((m) => m.unit))].join(', ');
+  return units ? `${names} (${units})` : names;
+}
+
+/**
+ * Classic time-series chart (line / bar / area). A second y-axis is used when units differ, unless the chart
+ * defines `rightAxis` — then those series go on a right-hand axis and all others on the left.
+ */
+export function buildTimeSeriesOption(ctx: BuildContext, type: ChartType, range: RangeId, rightAxis?: string[]) {
   const { series, data, dark, mobile, width } = ctx;
   const c = chartColors(dark);
   const units = [...new Set(series.map((m) => m.unit))];
@@ -111,8 +120,40 @@ export function buildTimeSeriesOption(ctx: BuildContext, type: ChartType, range:
     visible.push({ meta, index, pts: slice });
   });
   const spanYears = (end - Math.max(minX, start)) / YEAR_MS;
-  const axisIndex = (unit: string) => (units.indexOf(unit) > 0 ? 1 : 0);
   const isBar = type === 'bar';
+  const c0 = { nameTextStyle: { color: c.muted }, axisLabel: valueAxisLabel(c) };
+  let yAxis: object[];
+  let axisOf: (m: SeriesMeta) => number;
+  let axisNamesShown = false;
+  if (rightAxis?.length) {
+    const rightSet = new Set(rightAxis);
+    const sides = [
+      { position: 'left', metas: series.filter((m) => !rightSet.has(m.id)) },
+      { position: 'right', metas: series.filter((m) => rightSet.has(m.id)) },
+    ].filter((s) => s.metas.length > 0);
+    axisNamesShown = true;
+    yAxis = sides.map((s, i) => ({
+      type: 'value',
+      position: s.position,
+      scale: !isBar,
+      name: axisTitle(s.metas),
+      ...c0,
+      // keep long axis names inside the chart: grow inwards from the axis
+      nameTextStyle: { color: c.muted, align: s.position === 'left' ? 'left' : 'right' },
+      splitLine: { show: i === 0, lineStyle: { color: c.grid } },
+    }));
+    axisOf = (m) => (sides.length > 1 && rightSet.has(m.id) ? 1 : 0);
+  } else {
+    yAxis = units.slice(0, 2).map((u, i) => ({
+      type: 'value',
+      position: i === 0 ? 'right' : 'left',
+      scale: !isBar,
+      name: units.length > 1 ? u : undefined,
+      ...c0,
+      splitLine: { show: i === 0, lineStyle: { color: c.grid } },
+    }));
+    axisOf = (m) => (units.indexOf(m.unit) > 0 ? 1 : 0);
+  }
   const names = visible.map((v) => v.meta.title);
   const showLegend = visible.length > 1;
 
@@ -120,7 +161,7 @@ export function buildTimeSeriesOption(ctx: BuildContext, type: ChartType, range:
     color: PALETTE,
     textStyle: { fontFamily: FONT, color: c.text },
     animation: false,
-    grid: { top: gridTop(names, width, showLegend), bottom: mobile ? 16 : 48, left: 8, right: 8, containLabel: true },
+    grid: { top: gridTop(names, width, showLegend) + (axisNamesShown ? 18 : 0), bottom: mobile ? 16 : 48, left: 8, right: 8, containLabel: true },
     legend: legendOption(names, showLegend, c),
     tooltip: {
       ...tooltipBase(c),
@@ -143,20 +184,12 @@ export function buildTimeSeriesOption(ctx: BuildContext, type: ChartType, range:
       },
     },
     xAxis: timeAxisOption(c, Number.isFinite(start) ? Math.max(start, minX) : 'dataMin', spanYears),
-    yAxis: units.slice(0, 2).map((u, i) => ({
-      type: 'value',
-      position: i === 0 ? 'right' : 'left',
-      scale: !isBar,
-      name: units.length > 1 ? u : undefined,
-      nameTextStyle: { color: c.muted },
-      axisLabel: valueAxisLabel(c),
-      splitLine: { show: i === 0, lineStyle: { color: c.grid } },
-    })),
+    yAxis,
     dataZoom: dataZoomOption(c, dark, mobile),
     series: visible.map((v) => ({
       name: v.meta.title,
       type: isBar ? 'bar' : 'line',
-      yAxisIndex: axisIndex(v.meta.unit),
+      yAxisIndex: axisOf(v.meta),
       data: v.pts,
       showSymbol: v.pts.length < 40,
       symbolSize: 5,

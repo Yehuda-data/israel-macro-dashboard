@@ -29,6 +29,8 @@ export interface ChartDef {
   type: ChartType;
   curves?: CurveDef[];
   compare_years_ago?: number;
+  /** Series ids drawn on a secondary y-axis on the right; overrides the unit-based axis split. */
+  right_axis?: string[];
 }
 
 export interface SeriesMeta {
@@ -78,3 +80,33 @@ export interface SeriesFile {
 
 /** Observation with parsed UTC timestamp, used for charting. */
 export type Point = [number, number];
+
+export type CalendarCountry = 'IL' | 'US' | 'EA';
+export type CalendarCategory = 'rate_decision' | 'inflation' | 'employment' | 'gdp' | 'pce' | 'other';
+
+export interface CalendarEvent {
+  /** "YYYY-MM-DD" */
+  date: string;
+  /** "HH:MM", Israel time */
+  time?: string;
+  country: CalendarCountry;
+  category: CalendarCategory;
+  title: string;
+  source: string;
+  url?: string;
+  importance?: 1 | 2 | 3;
+  tentative?: boolean;
+}
+
+export interface CalendarSource {
+  name: string;
+  status: 'ok' | 'error' | 'manual';
+  count: number;
+  error?: string;
+}
+
+export interface CalendarData {
+  generated_at: string;
+  events: CalendarEvent[];
+  sources: CalendarSource[];
+}

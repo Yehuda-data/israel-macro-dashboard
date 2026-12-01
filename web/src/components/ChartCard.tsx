@@ -88,7 +88,7 @@ export default function ChartCard({ chart, metas, dark, mobile }: Props) {
         };
       }
       default:
-        return { option: buildTimeSeriesOption(ctx, chart.type, range) };
+        return { option: buildTimeSeriesOption(ctx, chart.type, range, chart.right_axis) };
     }
   }, [chart, series, metas, data, dark, mobile, width, range, start]);
 

@@ -7,9 +7,12 @@ import Tabs, { type TabItem } from './components/Tabs';
 import KpiCard from './components/KpiCard';
 import ChartCard from './components/ChartCard';
 import StatusTable from './components/StatusTable';
+import CalendarView from './components/CalendarView';
+import WeekAhead from './components/WeekAhead';
 
 const OVERVIEW = 'overview';
 const STATUS = 'status';
+const CALENDAR = 'calendar';
 
 function Overview({ catalog, onNavigate }: { catalog: Catalog; onNavigate: (id: string) => void }) {
   const kpis = useMemo(() => Object.values(catalog.series).filter((s) => s.kpi), [catalog.series]);
@@ -33,6 +36,7 @@ function Overview({ catalog, onNavigate }: { catalog: Catalog; onNavigate: (id: 
           />
         ))}
       </div>
+      <WeekAhead onOpen={() => onNavigate(CALENDAR)} />
     </section>
   );
 }
@@ -77,6 +81,7 @@ export default function App() {
     () => [
       { id: OVERVIEW, title: 'סקירה' },
       ...(catalog?.categories ?? []).map((c) => ({ id: c.id, title: c.title })),
+      { id: CALENDAR, title: 'לוח פרסומים' },
       { id: STATUS, title: 'סטטוס נתונים' },
     ],
     [catalog],
@@ -122,6 +127,8 @@ export default function App() {
           </div>
         ) : tab === OVERVIEW ? (
           <Overview catalog={catalog} onNavigate={navigate} />
+        ) : tab === CALENDAR ? (
+          <CalendarView />
         ) : tab === STATUS ? (
           <StatusTable catalog={catalog} />
         ) : (

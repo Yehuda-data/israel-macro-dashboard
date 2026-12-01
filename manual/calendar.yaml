@@ -1,0 +1,35 @@
+# Manual / fallback release-calendar events, merged by etl/calendar.py into web/public/data/calendar.json.
+# Automated sources win on duplicates (same date + country + category + title); confirmed beats tentative.
+#
+# Fields:
+#   date:       YYYY-MM-DD (required)
+#   time:       "HH:MM" Israel local time, quoted (optional)
+#   country:    IL | US | EA
+#   category:   rate_decision | inflation | employment | gdp | pce | other
+#   title:      Hebrew title (required)
+#   source:     short label (default "Manual")
+#   url:        link to the release / schedule page (optional)
+#   importance: 1 | 2 | 3 (default 2)
+#   tentative:  true if the date is not officially confirmed (optional)
+#
+# Events outside today-45d .. today+400d are ignored, so old entries can stay or be removed.
+
+events:
+  # BOI 2026 decisions (the 2026 schedule is published only as an image; the 2027+ table is scraped).
+  # Verified on boi.org.il: press release of 23/11/2026 and the minutes of the 21/10/2026 decision.
+  - date: 2026-10-21
+    time: "16:00"
+    country: IL
+    category: rate_decision
+    title: החלטת ריבית בנק ישראל
+    source: BOI
+    url: https://www.boi.org.il/en/economic-roles/monetary-policy/interest-rate-announcement-dates-2026/
+    importance: 3
+  - date: 2026-11-23
+    time: "16:00"
+    country: IL
+    category: rate_decision
+    title: החלטת ריבית בנק ישראל
+    source: BOI
+    url: https://www.boi.org.il/en/economic-roles/monetary-policy/interest-rate-announcement-dates-2026/
+    importance: 3

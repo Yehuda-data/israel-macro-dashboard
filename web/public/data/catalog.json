@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T06:59:53+00:00",
+ "generated_at": "2026-12-01T12:23:40+00:00",
  "categories": [
   {
    "id": "real",
@@ -505,12 +505,16 @@
   {
    "id": "c_commodities",
    "title": "סחורות: נפט וזהב",
+   "subtitle": "ברנט בציר הימני, זהב בציר השמאלי",
    "category": "financial",
    "region": "GLOBAL",
    "type": "line",
    "series": [
     "brent",
     "gold"
+   ],
+   "right_axis": [
+    "brent"
    ]
   },
   {
@@ -2392,11 +2396,11 @@
    "count": 4706,
    "first_date": "2008-01-02",
    "last_date": "2026-12-01",
-   "last_value": 89.77,
+   "last_value": 89.7,
    "prev_value": 95.66,
    "prev_date": "2026-11-30",
    "outdated": false,
-   "updated_at": "2026-12-01T06:59:53+00:00"
+   "updated_at": "2026-12-01T12:23:40+00:00"
   },
   "gold": {
    "id": "gold",
@@ -2412,11 +2416,11 @@
    "count": 6588,
    "first_date": "2000-08-29",
    "last_date": "2026-12-01",
-   "last_value": 3670.3,
+   "last_value": 3689.0,
    "prev_value": 3665.8,
    "prev_date": "2026-11-30",
    "outdated": false,
-   "updated_at": "2026-12-01T06:59:53+00:00"
+   "updated_at": "2026-12-01T12:23:40+00:00"
   },
   "il_home_price_index": {
    "id": "il_home_price_index",
@@ -2549,7 +2553,7 @@
    "prev_value": 3.19336,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-01T06:59:53+00:00"
+   "updated_at": "2026-12-01T12:23:40+00:00"
   },
   "il_real_policy_rate": {
    "id": "il_real_policy_rate",
@@ -2572,7 +2576,7 @@
    "prev_value": 1.67532,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-01T06:59:53+00:00"
+   "updated_at": "2026-12-01T12:23:40+00:00"
   },
   "il_policy_rate_m": {
    "id": "il_policy_rate_m",
@@ -2594,7 +2598,7 @@
    "prev_value": 3.25,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2026-12-01T06:59:53+00:00"
+   "updated_at": "2026-12-01T12:23:40+00:00"
   },
   "il_implied_avg_12m": {
    "id": "il_implied_avg_12m",
@@ -2616,7 +2620,7 @@
    "prev_value": 3.1889,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-01T06:59:53+00:00"
+   "updated_at": "2026-12-01T12:23:40+00:00"
   },
   "il_implied_fwd_1y1y": {
    "id": "il_implied_fwd_1y1y",
@@ -2639,7 +2643,7 @@
    "prev_value": 3.71971,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-01T06:59:53+00:00"
+   "updated_at": "2026-12-01T12:23:40+00:00"
   },
   "il_il_us_10y_spread": {
    "id": "il_il_us_10y_spread",
@@ -2660,7 +2664,7 @@
    "prev_value": -122.87,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-01T06:59:53+00:00"
+   "updated_at": "2026-12-01T12:23:40+00:00"
   }
  }
 }
