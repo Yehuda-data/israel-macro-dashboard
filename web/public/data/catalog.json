@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T05:54:18+00:00",
+ "generated_at": "2026-12-02T08:30:55+00:00",
  "categories": [
   {
    "id": "real",
@@ -84,6 +84,9 @@
    "series": [
     "il_employment",
     "il_employment_25_64"
+   ],
+   "right_axis": [
+    "il_employment"
    ]
   },
   {
@@ -95,6 +98,9 @@
    "series": [
     "il_participation",
     "il_participation_25_64"
+   ],
+   "right_axis": [
+    "il_participation"
    ]
   },
   {
@@ -810,7 +816,7 @@
    "prev_value": 60.3994,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-02T05:54:18+00:00"
+   "updated_at": "2026-12-02T08:30:55+00:00"
   },
   "il_employment_25_64": {
    "id": "il_employment_25_64",
@@ -2561,10 +2567,10 @@
    "first_date": "2000-12-01",
    "last_date": "2026-10-01",
    "last_value": 3.33016,
-   "prev_value": 3.19336,
+   "prev_value": 3.19335,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-02T05:54:18+00:00"
+   "updated_at": "2026-12-02T08:30:55+00:00"
   },
   "il_real_policy_rate": {
    "id": "il_real_policy_rate",
@@ -2587,7 +2593,7 @@
    "prev_value": 1.51439,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-02T05:54:18+00:00"
+   "updated_at": "2026-12-02T08:30:55+00:00"
   },
   "il_policy_rate_m": {
    "id": "il_policy_rate_m",
@@ -2609,7 +2615,7 @@
    "prev_value": 3.25,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2026-12-02T05:54:18+00:00"
+   "updated_at": "2026-12-02T08:30:55+00:00"
   },
   "il_implied_avg_12m": {
    "id": "il_implied_avg_12m",
@@ -2631,7 +2637,7 @@
    "prev_value": 3.10664,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-02T05:54:18+00:00"
+   "updated_at": "2026-12-02T08:30:55+00:00"
   },
   "il_implied_fwd_1y1y": {
    "id": "il_implied_fwd_1y1y",
@@ -2654,7 +2660,7 @@
    "prev_value": 3.78517,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-02T05:54:18+00:00"
+   "updated_at": "2026-12-02T08:30:55+00:00"
   },
   "il_il_us_10y_spread": {
    "id": "il_il_us_10y_spread",
@@ -2671,11 +2677,11 @@
    "count": 227,
    "first_date": "2008-01-01",
    "last_date": "2026-11-01",
-   "last_value": -66.1486,
-   "prev_value": -70.2107,
+   "last_value": -66.149,
+   "prev_value": -70.211,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-02T05:54:18+00:00"
+   "updated_at": "2026-12-02T08:30:55+00:00"
   }
  }
 }

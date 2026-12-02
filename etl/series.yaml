@@ -177,8 +177,8 @@ charts:
   - {id: c_gdp_annual, title: "צמיחת התוצר - שנתי", category: real, region: IL, type: bar, series: [il_gdp_annual, il_gdp_ex_abroad_annual, il_gdp_bs_annual]}
   - {id: c_consumption, title: "צריכה פרטית", category: real, region: IL, type: bar, series: [il_consumption_qoq_ann]}
   - {id: c_unemployment, title: "שיעור האבטלה", category: real, region: IL, type: line, series: [il_unemployment, il_unemployment_25_64]}
-  - {id: c_employment, title: "שיעור התעסוקה", category: real, region: IL, type: line, series: [il_employment, il_employment_25_64]}
-  - {id: c_participation, title: "שיעור ההשתתפות בכוח העבודה", category: real, region: IL, type: line, series: [il_participation, il_participation_25_64]}
+  - {id: c_employment, title: "שיעור התעסוקה", category: real, region: IL, type: line, series: [il_employment, il_employment_25_64], right_axis: [il_employment]}
+  - {id: c_participation, title: "שיעור ההשתתפות בכוח העבודה", category: real, region: IL, type: line, series: [il_participation, il_participation_25_64], right_axis: [il_participation]}
   - {id: c_wages, title: "שכר ממוצע למשרת שכיר", subtitle: "3 החודשים האחרונים לעומת 3 החודשים המקבילים אשתקד, נומינלי, מנוכה עונתיות", category: real, region: IL, type: line, series: [il_wage_total_3m, il_wage_business_3m, il_wage_hitech_3m, il_wage_public_3m]}
   - {id: c_job_openings, title: "משרות פנויות", category: real, region: IL, type: line, series: [il_job_openings]}
   - {id: c_deficit, title: "גירעון הממשלה ב-12 החודשים האחרונים (% תוצר)", subtitle: "ממשלה מרכזית ללא מתן אשראי, ביחס לתוצר הנומינלי של 4 הרבעונים האחרונים שפורסמו", category: real, region: IL, type: area, series: [il_deficit_12m_gdp]}
