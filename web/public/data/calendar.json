@@ -1,6 +1,5 @@
-{"generated_at": "2026-12-05T20:41:40Z",
+{"generated_at": "2026-12-06T03:19:55Z",
 "events": [
-{"date": "2026-10-21", "time": "16:00", "country": "IL", "category": "rate_decision", "title": "החלטת ריבית בנק ישראל", "source": "BOI", "url": "https://www.boi.org.il/en/economic-roles/monetary-policy/interest-rate-announcement-dates-2026/", "importance": 3},
 {"date": "2026-10-28", "time": "20:00", "country": "US", "category": "rate_decision", "title": "החלטת ריבית הפד (FOMC)", "source": "Fed", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "importance": 3},
 {"date": "2026-10-29", "time": "14:30", "country": "US", "category": "pce", "title": "הכנסה והוצאה אישית ומדד PCE בארה\"ב – ספטמבר 2026", "source": "BEA", "url": "https://www.bea.gov/news/schedule", "importance": 2},
 {"date": "2026-10-29", "time": "14:30", "country": "US", "category": "gdp", "title": "תוצר ארה\"ב – רבעון 3 2026 (אומדן ראשון)", "source": "BEA", "url": "https://www.bea.gov/news/schedule", "importance": 2},
@@ -225,4 +224,4 @@
 {"date": "2027-12-22", "time": "15:30", "country": "US", "category": "gdp", "title": "תוצר ארה\"ב – רבעון 3 2027 (אומדן שלישי)", "source": "BEA", "url": "https://www.bea.gov/news/schedule", "importance": 2},
 {"date": "2028-01-03", "time": "16:00", "country": "IL", "category": "rate_decision", "title": "החלטת ריבית בנק ישראל", "source": "BOI", "url": "https://www.boi.org.il/en/bank-of-israel/interest-rate-announcement-dates-2027-2028/", "importance": 3}
 ],
-"sources": [{"name": "BOI", "status": "ok", "count": 11}, {"name": "CBS", "status": "ok", "count": 84}, {"name": "Fed", "status": "ok", "count": 10}, {"name": "BLS", "status": "ok", "count": 28}, {"name": "BEA", "status": "ok", "count": 30}, {"name": "ECB", "status": "ok", "count": 9}, {"name": "Eurostat", "status": "ok", "count": 52}, {"name": "Manual", "status": "manual", "count": 2}]}
+"sources": [{"name": "BOI", "status": "ok", "count": 10}, {"name": "CBS", "status": "ok", "count": 84}, {"name": "Fed", "status": "ok", "count": 10}, {"name": "BLS", "status": "ok", "count": 28}, {"name": "BEA", "status": "ok", "count": 30}, {"name": "ECB", "status": "ok", "count": 9}, {"name": "Eurostat", "status": "ok", "count": 52}, {"name": "Manual", "status": "manual", "count": 1}]}
