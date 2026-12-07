@@ -1,4 +1,4 @@
-{"generated_at": "2026-12-07T03:36:57Z",
+{"generated_at": "2026-12-07T15:42:13Z",
 "events": [
 {"date": "2026-10-28", "time": "20:00", "country": "US", "category": "rate_decision", "title": "החלטת ריבית הפד (FOMC)", "source": "Fed", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "importance": 3},
 {"date": "2026-10-29", "time": "14:30", "country": "US", "category": "pce", "title": "הכנסה והוצאה אישית ומדד PCE בארה\"ב – ספטמבר 2026", "source": "BEA", "url": "https://www.bea.gov/news/schedule", "importance": 2},
