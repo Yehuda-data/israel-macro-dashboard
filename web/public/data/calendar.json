@@ -1,6 +1,5 @@
-{"generated_at": "2026-12-12T14:55:11Z",
+{"generated_at": "2026-12-13T06:31:53Z",
 "events": [
-{"date": "2026-10-28", "time": "20:00", "country": "US", "category": "rate_decision", "title": "החלטת ריבית הפד (FOMC)", "source": "Fed", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "importance": 3},
 {"date": "2026-10-29", "time": "14:30", "country": "US", "category": "pce", "title": "הכנסה והוצאה אישית ומדד PCE בארה\"ב – ספטמבר 2026", "source": "BEA", "url": "https://www.bea.gov/news/schedule", "importance": 2},
 {"date": "2026-10-29", "time": "14:30", "country": "US", "category": "gdp", "title": "תוצר ארה\"ב – רבעון 3 2026 (אומדן ראשון)", "source": "BEA", "url": "https://www.bea.gov/news/schedule", "importance": 2},
 {"date": "2026-10-30", "time": "12:00", "country": "EA", "category": "employment", "title": "שיעור האבטלה בגוש האירו – ספטמבר 2026", "source": "Eurostat", "url": "https://ec.europa.eu/eurostat/news/release-calendar", "importance": 2},
@@ -222,6 +221,8 @@
 {"date": "2027-12-20", "country": "IL", "category": "employment", "title": "סקר כוח אדם – נובמבר 2027", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 2},
 {"date": "2027-12-22", "time": "15:30", "country": "US", "category": "pce", "title": "הכנסה והוצאה אישית ומדד PCE בארה\"ב – נובמבר 2027", "source": "BEA", "url": "https://www.bea.gov/news/schedule", "importance": 2},
 {"date": "2027-12-22", "time": "15:30", "country": "US", "category": "gdp", "title": "תוצר ארה\"ב – רבעון 3 2027 (אומדן שלישי)", "source": "BEA", "url": "https://www.bea.gov/news/schedule", "importance": 2},
-{"date": "2028-01-03", "time": "16:00", "country": "IL", "category": "rate_decision", "title": "החלטת ריבית בנק ישראל", "source": "BOI", "url": "https://www.boi.org.il/en/bank-of-israel/interest-rate-announcement-dates-2027-2028/", "importance": 3}
+{"date": "2028-01-03", "time": "16:00", "country": "IL", "category": "rate_decision", "title": "החלטת ריבית בנק ישראל", "source": "BOI", "url": "https://www.boi.org.il/en/bank-of-israel/interest-rate-announcement-dates-2027-2028/", "importance": 3},
+{"date": "2028-01-17", "country": "IL", "category": "employment", "title": "סקר כוח אדם – דצמבר 2027", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 2},
+{"date": "2028-01-17", "country": "IL", "category": "employment", "title": "משרות פנויות – אוקטובר-דצמבר 2027", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 1}
 ],
-"sources": [{"name": "BOI", "status": "ok", "count": 10}, {"name": "CBS", "status": "ok", "count": 84}, {"name": "Fed", "status": "ok", "count": 10}, {"name": "BLS", "status": "ok", "count": 28}, {"name": "BEA", "status": "ok", "count": 30}, {"name": "ECB", "status": "ok", "count": 9}, {"name": "Eurostat", "status": "ok", "count": 52}, {"name": "Manual", "status": "manual", "count": 1}]}
+"sources": [{"name": "BOI", "status": "ok", "count": 10}, {"name": "CBS", "status": "ok", "count": 86}, {"name": "Fed", "status": "ok", "count": 9}, {"name": "BLS", "status": "ok", "count": 28}, {"name": "BEA", "status": "ok", "count": 30}, {"name": "ECB", "status": "ok", "count": 9}, {"name": "Eurostat", "status": "ok", "count": 52}, {"name": "Manual", "status": "manual", "count": 1}]}
