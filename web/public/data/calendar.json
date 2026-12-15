@@ -1,7 +1,5 @@
-{"generated_at": "2026-12-14T14:28:45Z",
+{"generated_at": "2026-12-15T12:48:37Z",
 "events": [
-{"date": "2026-10-30", "time": "12:00", "country": "EA", "category": "employment", "title": "שיעור האבטלה בגוש האירו – ספטמבר 2026", "source": "Eurostat", "url": "https://ec.europa.eu/eurostat/news/release-calendar", "importance": 2},
-{"date": "2026-10-30", "time": "12:00", "country": "EA", "category": "gdp", "title": "תוצר גוש האירו – אומדן מוקדם ראשוני, רבעון 3 2026", "source": "Eurostat", "url": "https://ec.europa.eu/eurostat/news/release-calendar", "importance": 2},
 {"date": "2026-11-04", "country": "IL", "category": "employment", "title": "שכר ממוצע ותעסוקה (שכירים) – אוגוסט 2026", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 2},
 {"date": "2026-11-04", "time": "12:00", "country": "EA", "category": "inflation", "title": "אינפלציה בגוש האירו (HICP) – אומדן מוקדם, אוקטובר 2026", "source": "Eurostat", "url": "https://ec.europa.eu/eurostat/news/release-calendar", "importance": 3},
 {"date": "2026-11-06", "time": "15:30", "country": "US", "category": "employment", "title": "דוח התעסוקה בארה\"ב (NFP ושיעור אבטלה) – אוקטובר 2026", "source": "BLS", "url": "https://www.bls.gov/schedule/news_release/empsit.htm", "importance": 2},
@@ -223,4 +221,4 @@
 {"date": "2028-01-17", "country": "IL", "category": "employment", "title": "סקר כוח אדם – דצמבר 2027", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 2},
 {"date": "2028-01-17", "country": "IL", "category": "employment", "title": "משרות פנויות – אוקטובר-דצמבר 2027", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 1}
 ],
-"sources": [{"name": "BOI", "status": "ok", "count": 10}, {"name": "CBS", "status": "ok", "count": 86}, {"name": "Fed", "status": "ok", "count": 9}, {"name": "BLS", "status": "ok", "count": 28}, {"name": "BEA", "status": "ok", "count": 28}, {"name": "ECB", "status": "ok", "count": 9}, {"name": "Eurostat", "status": "ok", "count": 52}, {"name": "Manual", "status": "manual", "count": 1}]}
+"sources": [{"name": "BOI", "status": "ok", "count": 10}, {"name": "CBS", "status": "ok", "count": 86}, {"name": "Fed", "status": "ok", "count": 9}, {"name": "BLS", "status": "ok", "count": 28}, {"name": "BEA", "status": "ok", "count": 28}, {"name": "ECB", "status": "ok", "count": 9}, {"name": "Eurostat", "status": "ok", "count": 50}, {"name": "Manual", "status": "manual", "count": 1}]}
