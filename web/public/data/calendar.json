@@ -1,4 +1,4 @@
-{"generated_at": "2026-12-15T12:48:37Z",
+{"generated_at": "2026-12-16T07:06:08Z",
 "events": [
 {"date": "2026-11-04", "country": "IL", "category": "employment", "title": "שכר ממוצע ותעסוקה (שכירים) – אוגוסט 2026", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 2},
 {"date": "2026-11-04", "time": "12:00", "country": "EA", "category": "inflation", "title": "אינפלציה בגוש האירו (HICP) – אומדן מוקדם, אוקטובר 2026", "source": "Eurostat", "url": "https://ec.europa.eu/eurostat/news/release-calendar", "importance": 3},
@@ -221,4 +221,4 @@
 {"date": "2028-01-17", "country": "IL", "category": "employment", "title": "סקר כוח אדם – דצמבר 2027", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 2},
 {"date": "2028-01-17", "country": "IL", "category": "employment", "title": "משרות פנויות – אוקטובר-דצמבר 2027", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 1}
 ],
-"sources": [{"name": "BOI", "status": "ok", "count": 10}, {"name": "CBS", "status": "ok", "count": 86}, {"name": "Fed", "status": "ok", "count": 9}, {"name": "BLS", "status": "ok", "count": 28}, {"name": "BEA", "status": "ok", "count": 28}, {"name": "ECB", "status": "ok", "count": 9}, {"name": "Eurostat", "status": "ok", "count": 50}, {"name": "Manual", "status": "manual", "count": 1}]}
+"sources": [{"name": "BOI", "status": "ok", "count": 10}, {"name": "CBS", "status": "error", "count": 86, "error": "FetchError: HTTPSConnectionPool(host='www.cbs.gov.il', port=443): Max retries exceeded with url: /he/_api/web/lists(guid'42a5add2-c632-4ed9-84a5-36dc42c1be73')/items?%24select=Title%2CCbsDateField&%24top=5000&%24orderby=CbsDateField&%24filter=CbsDateField+ge+datetime%272026-10-31T00%3A00%3A00Z%27+an"}, {"name": "Fed", "status": "ok", "count": 9}, {"name": "BLS", "status": "ok", "count": 28}, {"name": "BEA", "status": "ok", "count": 28}, {"name": "ECB", "status": "ok", "count": 9}, {"name": "Eurostat", "status": "ok", "count": 50}, {"name": "Manual", "status": "manual", "count": 1}]}
