@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T18:59:23+00:00",
+ "generated_at": "2026-12-17T01:27:28+00:00",
  "categories": [
   {
    "id": "real",
@@ -582,7 +582,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/GDP_Q_FP_SA_ANNPCH?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x",
    "count": 107,
    "first_date": "2000-01-01",
    "last_date": "2026-07-01",
@@ -605,7 +606,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/GDP_BS_Q_FP_SA_ANNPCH?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at",
    "count": 107,
    "first_date": "2000-01-01",
    "last_date": "2026-07-01",
@@ -635,7 +637,7 @@
    "prev_value": 10.5897,
    "prev_date": "2026-04-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_gdp_bs_ex_abroad_qoq_ann": {
    "id": "il_gdp_bs_ex_abroad_qoq_ann",
@@ -657,7 +659,7 @@
    "prev_value": 10.2416,
    "prev_date": "2026-04-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_gdp_ex_abroad_annual": {
    "id": "il_gdp_ex_abroad_annual",
@@ -679,7 +681,7 @@
    "prev_value": 1.30525,
    "prev_date": "2024-01-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_gdp_annual": {
    "id": "il_gdp_annual",
@@ -694,7 +696,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/BI_PCT_GDP_A_FP?startperiod=1996-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a4",
    "count": 30,
    "first_date": "1996-01-01",
    "last_date": "2025-01-01",
@@ -717,7 +720,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/BI_PCT_GDP_BS_A_FP?startperiod=1996-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x",
    "count": 30,
    "first_date": "1996-01-01",
    "last_date": "2025-01-01",
@@ -738,7 +742,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/C_Q_FP_SA_ANNPCH?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a",
    "count": 107,
    "first_date": "2000-01-01",
    "last_date": "2026-07-01",
@@ -762,7 +767,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/UE_R_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a4377eb",
    "count": 178,
    "first_date": "2012-01-01",
    "last_date": "2026-10-01",
@@ -785,7 +791,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/UE_R_A25_64_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7",
    "count": 178,
    "first_date": "2012-01-01",
    "last_date": "2026-10-01",
@@ -808,7 +815,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/EM_R_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a437782",
    "count": 178,
    "first_date": "2012-01-01",
    "last_date": "2026-10-01",
@@ -831,7 +839,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/EM_R_A25_64_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7",
    "count": 178,
    "first_date": "2012-01-01",
    "last_date": "2026-10-01",
@@ -854,7 +863,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/LF_R_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a437782",
    "count": 178,
    "first_date": "2012-01-01",
    "last_date": "2026-10-01",
@@ -877,7 +887,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/LF_R_A25_64_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7",
    "count": 178,
    "first_date": "2012-01-01",
    "last_date": "2026-10-01",
@@ -898,7 +909,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/LMS_JOB_OPENINGS_TOT_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=44",
    "count": 211,
    "first_date": "2009-05-01",
    "last_date": "2026-11-01",
@@ -921,7 +933,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/AW_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a437782c4",
    "count": 307,
    "first_date": "2001-03-01",
    "last_date": "2026-09-01",
@@ -944,7 +957,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/AW_BS_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a43778",
    "count": 307,
    "first_date": "2001-03-01",
    "last_date": "2026-09-01",
@@ -967,7 +981,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/CLS11_AW_HITECH_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at",
    "count": 163,
    "first_date": "2013-03-01",
    "last_date": "2026-09-01",
@@ -990,7 +1005,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/AW_GOV_NO_FRN_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0",
    "count": 223,
    "first_date": "2008-03-01",
    "last_date": "2026-09-01",
@@ -1011,7 +1027,8 @@
    "primary_source": "משרד האוצר",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PS/1.0/OZAR_A5TZM_M?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a4377",
    "count": 312,
    "first_date": "2000-12-01",
    "last_date": "2026-11-01",
@@ -1032,7 +1049,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/GDP_Q_N?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a4377eb39d",
    "count": 104,
    "first_date": "2000-10-01",
    "last_date": "2026-07-01",
@@ -1052,7 +1070,8 @@
    "decimals": 1,
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PS/1.0/DEF_TOTAL_R_GDP_A?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7",
    "count": 26,
    "first_date": "2000-01-01",
    "last_date": "2025-01-01",
@@ -1075,7 +1094,8 @@
    "color": "#1f6feb",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BR/1.0/MNT_RIB_BOI_D?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a437",
    "count": 9847,
    "first_date": "2000-01-01",
    "last_date": "2026-12-16",
@@ -1099,7 +1119,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP_PCHYTY?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a4377eb",
    "count": 323,
    "first_date": "2000-01-01",
    "last_date": "2026-11-01",
@@ -1122,7 +1143,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/PT_NO_EN_7_PCHYTY?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x",
    "count": 323,
    "first_date": "2000-01-01",
    "last_date": "2026-11-01",
@@ -1145,7 +1167,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP020000_PCHYTY?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a",
    "count": 323,
    "first_date": "2000-01-01",
    "last_date": "2026-11-01",
@@ -1168,7 +1191,8 @@
    "primary_source": "הלמ\"ס",
    "source": "boi",
    "source_label": "בנק ישראל",
-   "status": "ok",
+   "status": "stale",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP04_PCHYTY?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7a4377",
    "count": 323,
    "first_date": "2000-01-01",
    "last_date": "2026-11-01",
@@ -1197,7 +1221,7 @@
    "prev_value": -0.0949668,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_infl_target_low": {
    "id": "il_infl_target_low",
@@ -1220,7 +1244,7 @@
    "prev_value": 1.0,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_infl_target_high": {
    "id": "il_infl_target_high",
@@ -1243,7 +1267,7 @@
    "prev_value": 3.0,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_infl_exp_1y": {
    "id": "il_infl_exp_1y",
@@ -1266,7 +1290,7 @@
    "prev_value": 1.73561,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_infl_exp_spf_1y": {
    "id": "il_infl_exp_spf_1y",
@@ -1288,7 +1312,7 @@
    "prev_value": 2.08163,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_infl_exp_swap_1y": {
    "id": "il_infl_exp_swap_1y",
@@ -1310,7 +1334,7 @@
    "prev_value": 1.83227,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_infl_exp_fwd_1_2": {
    "id": "il_infl_exp_fwd_1_2",
@@ -1332,7 +1356,7 @@
    "prev_value": 2.05276,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_infl_exp_fwd_2_3": {
    "id": "il_infl_exp_fwd_2_3",
@@ -1354,7 +1378,7 @@
    "prev_value": 2.09016,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_infl_exp_fwd_5_10": {
    "id": "il_infl_exp_fwd_5_10",
@@ -1376,7 +1400,7 @@
    "prev_value": 1.98991,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_zc_real_1y": {
    "id": "il_zc_real_1y",
@@ -1398,7 +1422,7 @@
    "prev_value": 1.34767,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_m1_yoy": {
    "id": "il_m1_yoy",
@@ -1419,7 +1443,7 @@
    "prev_value": 7.94984,
    "prev_date": "2026-05-01",
    "outdated": true,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_broad_money_yoy": {
    "id": "il_broad_money_yoy",
@@ -1440,7 +1464,7 @@
    "prev_value": 6.76837,
    "prev_date": "2026-04-01",
    "outdated": true,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_monetary_base_yoy": {
    "id": "il_monetary_base_yoy",
@@ -1461,7 +1485,7 @@
    "prev_value": 4.27803,
    "prev_date": "2026-08-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "us_policy_rate": {
    "id": "us_policy_rate",
@@ -1484,7 +1508,7 @@
    "prev_value": 3.875,
    "prev_date": "2026-12-09",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "ea_policy_rate": {
    "id": "ea_policy_rate",
@@ -1499,14 +1523,14 @@
    "source": "ecb",
    "source_label": "ECB",
    "status": "ok",
-   "count": 9847,
+   "count": 9848,
    "first_date": "2000-01-01",
-   "last_date": "2026-12-16",
+   "last_date": "2026-12-17",
    "last_value": 2.5,
    "prev_value": 2.5,
-   "prev_date": "2026-12-15",
+   "prev_date": "2026-12-16",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "gb_policy_rate": {
    "id": "gb_policy_rate",
@@ -1528,7 +1552,7 @@
    "prev_value": 4.0,
    "prev_date": "2026-12-08",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "jp_policy_rate": {
    "id": "jp_policy_rate",
@@ -1550,7 +1574,7 @@
    "prev_value": 1.25,
    "prev_date": "2026-12-09",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "oecd_cpi_median": {
    "id": "oecd_cpi_median",
@@ -1573,7 +1597,7 @@
    "prev_value": 3.42676,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "oecd_cpi_ea": {
    "id": "oecd_cpi_ea",
@@ -1595,7 +1619,7 @@
    "prev_value": 4.0,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "oecd_cpi_us": {
    "id": "oecd_cpi_us",
@@ -1617,7 +1641,7 @@
    "prev_value": 3.73768,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "oecd_cpi_il": {
    "id": "oecd_cpi_il",
@@ -1639,7 +1663,7 @@
    "prev_value": 1.64093,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_zc_nom_1y": {
    "id": "il_zc_nom_1y",
@@ -1660,7 +1684,7 @@
    "prev_value": 3.10664,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_zc_nom_2y": {
    "id": "il_zc_nom_2y",
@@ -1681,7 +1705,7 @@
    "prev_value": 3.44535,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_zc_nom_3y": {
    "id": "il_zc_nom_3y",
@@ -1702,7 +1726,7 @@
    "prev_value": 3.67975,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_zc_nom_4y": {
    "id": "il_zc_nom_4y",
@@ -1723,7 +1747,7 @@
    "prev_value": 3.7898,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_zc_nom_5y": {
    "id": "il_zc_nom_5y",
@@ -1744,7 +1768,7 @@
    "prev_value": 3.859,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_zc_nom_7y": {
    "id": "il_zc_nom_7y",
@@ -1765,7 +1789,7 @@
    "prev_value": 4.01529,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_zc_nom_10y": {
    "id": "il_zc_nom_10y",
@@ -1788,7 +1812,7 @@
    "prev_value": 4.23789,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_zc_nom_15y": {
    "id": "il_zc_nom_15y",
@@ -1809,7 +1833,7 @@
    "prev_value": 4.47668,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_zc_real_5y": {
    "id": "il_zc_real_5y",
@@ -1830,7 +1854,7 @@
    "prev_value": 1.90259,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_zc_real_10y": {
    "id": "il_zc_real_10y",
@@ -1851,7 +1875,7 @@
    "prev_value": 2.23922,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_usd_ils": {
    "id": "il_usd_ils",
@@ -1874,7 +1898,7 @@
    "prev_value": 3.356,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_eur_ils": {
    "id": "il_eur_ils",
@@ -1896,7 +1920,7 @@
    "prev_value": 3.6023,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_gbp_ils": {
    "id": "il_gbp_ils",
@@ -1918,7 +1942,7 @@
    "prev_value": 4.3047,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_neer": {
    "id": "il_neer",
@@ -1938,7 +1962,7 @@
    "prev_value": 67.3313,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_household_debt_gdp": {
    "id": "il_household_debt_gdp",
@@ -1958,7 +1982,7 @@
    "prev_value": 42.4644,
    "prev_date": "2026-01-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_ta125": {
    "id": "il_ta125",
@@ -1980,7 +2004,7 @@
    "prev_value": 4125.09,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "spx": {
    "id": "spx",
@@ -1999,11 +2023,11 @@
    "count": 6780,
    "first_date": "2000-01-03",
    "last_date": "2026-12-16",
-   "last_value": 6983.41,
+   "last_value": 6974.08,
    "prev_value": 6893.46,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "msci_world": {
    "id": "msci_world",
@@ -2021,11 +2045,11 @@
    "count": 6831,
    "first_date": "2000-01-03",
    "last_date": "2026-12-16",
-   "last_value": 4483.56,
+   "last_value": 4484.94,
    "prev_value": 4458.1,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "nasdaq": {
    "id": "nasdaq",
@@ -2042,11 +2066,11 @@
    "count": 6780,
    "first_date": "2000-01-03",
    "last_date": "2026-12-16",
-   "last_value": 23480.0,
+   "last_value": 23448.5,
    "prev_value": 23106.4,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "stoxx50": {
    "id": "stoxx50",
@@ -2067,7 +2091,7 @@
    "prev_value": 6008.3,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "us_1m": {
    "id": "us_1m",
@@ -2081,14 +2105,14 @@
    "source": "treasury",
    "source_label": "US Treasury",
    "status": "ok",
-   "count": 6242,
+   "count": 6243,
    "first_date": "2002-01-02",
-   "last_date": "2026-12-15",
+   "last_date": "2026-12-16",
    "last_value": 4.3,
-   "prev_value": 4.29,
-   "prev_date": "2026-12-14",
+   "prev_value": 4.3,
+   "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "us_3m": {
    "id": "us_3m",
@@ -2102,14 +2126,14 @@
    "source": "treasury",
    "source_label": "US Treasury",
    "status": "ok",
-   "count": 6738,
+   "count": 6739,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-15",
+   "last_date": "2026-12-16",
    "last_value": 4.39,
    "prev_value": 4.39,
-   "prev_date": "2026-12-14",
+   "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "us_6m": {
    "id": "us_6m",
@@ -2123,14 +2147,14 @@
    "source": "treasury",
    "source_label": "US Treasury",
    "status": "ok",
-   "count": 6741,
+   "count": 6742,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-15",
+   "last_date": "2026-12-16",
    "last_value": 4.58,
    "prev_value": 4.58,
-   "prev_date": "2026-12-14",
+   "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "us_1y": {
    "id": "us_1y",
@@ -2144,14 +2168,14 @@
    "source": "treasury",
    "source_label": "US Treasury",
    "status": "ok",
-   "count": 6741,
+   "count": 6742,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-15",
-   "last_value": 4.67,
-   "prev_value": 4.69,
-   "prev_date": "2026-12-14",
+   "last_date": "2026-12-16",
+   "last_value": 4.69,
+   "prev_value": 4.67,
+   "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "us_2y": {
    "id": "us_2y",
@@ -2165,14 +2189,14 @@
    "source": "treasury",
    "source_label": "US Treasury",
    "status": "ok",
-   "count": 6741,
+   "count": 6742,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-15",
-   "last_value": 4.67,
-   "prev_value": 4.72,
-   "prev_date": "2026-12-14",
+   "last_date": "2026-12-16",
+   "last_value": 4.71,
+   "prev_value": 4.67,
+   "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "us_3y": {
    "id": "us_3y",
@@ -2186,14 +2210,14 @@
    "source": "treasury",
    "source_label": "US Treasury",
    "status": "ok",
-   "count": 6741,
+   "count": 6742,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-15",
-   "last_value": 4.66,
-   "prev_value": 4.7,
-   "prev_date": "2026-12-14",
+   "last_date": "2026-12-16",
+   "last_value": 4.7,
+   "prev_value": 4.66,
+   "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "us_5y": {
    "id": "us_5y",
@@ -2207,14 +2231,14 @@
    "source": "treasury",
    "source_label": "US Treasury",
    "status": "ok",
-   "count": 6741,
+   "count": 6742,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-15",
-   "last_value": 4.66,
-   "prev_value": 4.7,
-   "prev_date": "2026-12-14",
+   "last_date": "2026-12-16",
+   "last_value": 4.73,
+   "prev_value": 4.66,
+   "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "us_7y": {
    "id": "us_7y",
@@ -2228,14 +2252,14 @@
    "source": "treasury",
    "source_label": "US Treasury",
    "status": "ok",
-   "count": 6741,
+   "count": 6742,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-15",
-   "last_value": 4.73,
-   "prev_value": 4.76,
-   "prev_date": "2026-12-14",
+   "last_date": "2026-12-16",
+   "last_value": 4.8,
+   "prev_value": 4.73,
+   "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "us_10y": {
    "id": "us_10y",
@@ -2251,14 +2275,14 @@
    "source": "treasury",
    "source_label": "US Treasury",
    "status": "ok",
-   "count": 6741,
+   "count": 6742,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-15",
-   "last_value": 4.84,
-   "prev_value": 4.86,
-   "prev_date": "2026-12-14",
+   "last_date": "2026-12-16",
+   "last_value": 4.9,
+   "prev_value": 4.84,
+   "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "us_20y": {
    "id": "us_20y",
@@ -2272,14 +2296,14 @@
    "source": "treasury",
    "source_label": "US Treasury",
    "status": "ok",
-   "count": 6741,
+   "count": 6742,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-15",
-   "last_value": 5.27,
-   "prev_value": 5.28,
-   "prev_date": "2026-12-14",
+   "last_date": "2026-12-16",
+   "last_value": 5.33,
+   "prev_value": 5.27,
+   "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "us_30y": {
    "id": "us_30y",
@@ -2293,14 +2317,14 @@
    "source": "treasury",
    "source_label": "US Treasury",
    "status": "ok",
-   "count": 5747,
+   "count": 5748,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-15",
-   "last_value": 5.24,
+   "last_date": "2026-12-16",
+   "last_value": 5.3,
    "prev_value": 5.24,
-   "prev_date": "2026-12-14",
+   "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "de_10y": {
    "id": "de_10y",
@@ -2322,7 +2346,7 @@
    "prev_value": 3.15622,
    "prev_date": "2026-12-14",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "vix": {
    "id": "vix",
@@ -2338,11 +2362,11 @@
    "count": 6783,
    "first_date": "2000-01-03",
    "last_date": "2026-12-16",
-   "last_value": 23.84,
+   "last_value": 23.77,
    "prev_value": 25.4,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "dxy": {
    "id": "dxy",
@@ -2359,11 +2383,11 @@
    "count": 6809,
    "first_date": "2000-01-03",
    "last_date": "2026-12-16",
-   "last_value": 106.612,
+   "last_value": 106.501,
    "prev_value": 105.72,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "eur_usd": {
    "id": "eur_usd",
@@ -2384,7 +2408,7 @@
    "prev_value": 1.0733,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "brent": {
    "id": "brent",
@@ -2402,11 +2426,11 @@
    "count": 4717,
    "first_date": "2008-01-02",
    "last_date": "2026-12-16",
-   "last_value": 84.75,
+   "last_value": 86.28,
    "prev_value": 83.17,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "gold": {
    "id": "gold",
@@ -2422,11 +2446,11 @@
    "count": 6599,
    "first_date": "2000-08-29",
    "last_date": "2026-12-16",
-   "last_value": 3655.1,
+   "last_value": 3698.8,
    "prev_value": 3738.1,
    "prev_date": "2026-12-15",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_home_price_index": {
    "id": "il_home_price_index",
@@ -2447,7 +2471,7 @@
    "prev_value": 587.6,
    "prev_date": "2026-08-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_home_price_yoy": {
    "id": "il_home_price_yoy",
@@ -2471,7 +2495,7 @@
    "prev_value": -1.6075,
    "prev_date": "2026-08-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_mortgage_rate_cpi_fixed": {
    "id": "il_mortgage_rate_cpi_fixed",
@@ -2492,7 +2516,7 @@
    "prev_value": 3.22,
    "prev_date": "2026-07-01",
    "outdated": true,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_mortgage_rate_nis_fixed": {
    "id": "il_mortgage_rate_nis_fixed",
@@ -2514,7 +2538,7 @@
    "prev_value": 4.63,
    "prev_date": "2026-07-01",
    "outdated": true,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_mortgage_volume": {
    "id": "il_mortgage_volume",
@@ -2536,7 +2560,7 @@
    "prev_value": 10.0899,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_deficit_12m_gdp": {
    "id": "il_deficit_12m_gdp",
@@ -2555,11 +2579,11 @@
    "count": 312,
    "first_date": "2000-12-01",
    "last_date": "2026-11-01",
-   "last_value": 3.33367,
-   "prev_value": 3.32593,
+   "last_value": 3.33366,
+   "prev_value": 3.32592,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_real_policy_rate": {
    "id": "il_real_policy_rate",
@@ -2582,7 +2606,7 @@
    "prev_value": 1.51439,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_policy_rate_m": {
    "id": "il_policy_rate_m",
@@ -2604,7 +2628,7 @@
    "prev_value": 3.25,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_implied_avg_12m": {
    "id": "il_implied_avg_12m",
@@ -2626,7 +2650,7 @@
    "prev_value": 3.10664,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_implied_fwd_1y1y": {
    "id": "il_implied_fwd_1y1y",
@@ -2649,7 +2673,7 @@
    "prev_value": 3.78517,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   },
   "il_il_us_10y_spread": {
    "id": "il_il_us_10y_spread",
@@ -2670,7 +2694,7 @@
    "prev_value": -70.2107,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-16T18:59:23+00:00"
+   "updated_at": "2026-12-17T01:27:28+00:00"
   }
  }
 }
