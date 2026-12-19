@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T08:03:19+00:00",
+ "generated_at": "2026-12-19T14:18:38+00:00",
  "categories": [
   {
    "id": "real",
@@ -583,7 +583,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/GDP_Q_FP_SA_ANNPCH?startperiod=2000-01-01&format=csv",
    "count": 107,
    "first_date": "2000-01-01",
    "last_date": "2026-07-01",
@@ -637,7 +637,7 @@
    "prev_value": 10.5897,
    "prev_date": "2026-04-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "il_gdp_bs_ex_abroad_qoq_ann": {
    "id": "il_gdp_bs_ex_abroad_qoq_ann",
@@ -659,7 +659,7 @@
    "prev_value": 10.2416,
    "prev_date": "2026-04-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "il_gdp_ex_abroad_annual": {
    "id": "il_gdp_ex_abroad_annual",
@@ -681,7 +681,7 @@
    "prev_value": 1.30525,
    "prev_date": "2024-01-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "il_gdp_annual": {
    "id": "il_gdp_annual",
@@ -697,7 +697,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/BI_PCT_GDP_A_FP?startperiod=1996-01-01&format=csv",
+   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "count": 30,
    "first_date": "1996-01-01",
    "last_date": "2025-01-01",
@@ -792,7 +792,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/UE_R_A25_64_M_SA?startperiod=2000-01-01&format=csv",
    "count": 178,
    "first_date": "2012-01-01",
    "last_date": "2026-10-01",
@@ -840,7 +840,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/EM_R_A25_64_M_SA?startperiod=2000-01-01&format=csv",
+   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "count": 178,
    "first_date": "2012-01-01",
    "last_date": "2026-10-01",
@@ -934,7 +934,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/AW_M_SA?startperiod=2000-01-01&format=csv",
    "count": 307,
    "first_date": "2001-03-01",
    "last_date": "2026-09-01",
@@ -982,7 +982,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/CLS11_AW_HITECH_M_SA?startperiod=2000-01-01&format=csv",
+   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "count": 163,
    "first_date": "2013-03-01",
    "last_date": "2026-09-01",
@@ -1071,7 +1071,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PS/1.0/DEF_TOTAL_R_GDP_A?startperiod=2000-01-01&format=csv",
    "count": 26,
    "first_date": "2000-01-01",
    "last_date": "2025-01-01",
@@ -1095,7 +1095,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BR/1.0/MNT_RIB_BOI_D?startperiod=2000-01-01&format=csv",
+   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "count": 9849,
    "first_date": "2000-01-01",
    "last_date": "2026-12-18",
@@ -1214,7 +1214,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP_PCH?startperiod=2000-01-01&format=csv",
    "count": 323,
    "first_date": "2000-01-01",
    "last_date": "2026-11-01",
@@ -1238,7 +1238,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZCM/1.0/INF_MIN_TRGT_D?startperiod=2000-01-01&format=csv",
+   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "count": 324,
    "first_date": "2000-01-01",
    "last_date": "2026-12-01",
@@ -1355,7 +1355,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZCM/1.0/EXP_EXB_FRW_ZD_01Y_02Y_MA?startperiod=2000-01-01&format=csv",
    "count": 227,
    "first_date": "2008-01-01",
    "last_date": "2026-11-01",
@@ -1378,7 +1378,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZCM/1.0/EXP_EXB_FRW_ZD_02Y_03Y_MA?startperiod=2000-01-01&format=csv",
+   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "count": 227,
    "first_date": "2008-01-01",
    "last_date": "2026-11-01",
@@ -1490,7 +1490,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/MAG/1.0/MAG_MONETARY_BASE_S_B_MA?startperiod=2000-01-01&format=csv",
    "count": 297,
    "first_date": "2002-01-01",
    "last_date": "2026-09-01",
@@ -1521,7 +1521,7 @@
    "prev_value": 4.125,
    "prev_date": "2026-12-14",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "ea_policy_rate": {
    "id": "ea_policy_rate",
@@ -1543,7 +1543,7 @@
    "prev_value": 2.5,
    "prev_date": "2026-12-18",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "gb_policy_rate": {
    "id": "gb_policy_rate",
@@ -1565,7 +1565,7 @@
    "prev_value": 4.0,
    "prev_date": "2026-12-11",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "jp_policy_rate": {
    "id": "jp_policy_rate",
@@ -1587,7 +1587,7 @@
    "prev_value": 1.25,
    "prev_date": "2026-12-14",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "oecd_cpi_median": {
    "id": "oecd_cpi_median",
@@ -1610,7 +1610,7 @@
    "prev_value": 3.42676,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "oecd_cpi_ea": {
    "id": "oecd_cpi_ea",
@@ -1625,14 +1625,14 @@
    "source": "oecd_cpi",
    "source_label": "OECD",
    "status": "ok",
-   "count": 322,
+   "count": 323,
    "first_date": "2000-01-01",
-   "last_date": "2026-10-01",
-   "last_value": 4.0,
-   "prev_value": 3.8,
-   "prev_date": "2026-09-01",
+   "last_date": "2026-11-01",
+   "last_value": 3.7,
+   "prev_value": 4.0,
+   "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "oecd_cpi_us": {
    "id": "oecd_cpi_us",
@@ -1654,7 +1654,7 @@
    "prev_value": 3.73768,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "oecd_cpi_il": {
    "id": "oecd_cpi_il",
@@ -1676,7 +1676,7 @@
    "prev_value": 1.64093,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "il_zc_nom_1y": {
    "id": "il_zc_nom_1y",
@@ -1690,7 +1690,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZCM/1.0/ZC_TSB_ZND_01Y_MA?startperiod=2000-01-01&format=csv",
+   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "count": 227,
    "first_date": "2008-01-01",
    "last_date": "2026-11-01",
@@ -1800,7 +1800,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZCM/1.0/ZC_TSB_ZND_07Y_MA?startperiod=2000-01-01&format=csv",
    "count": 227,
    "first_date": "2008-01-01",
    "last_date": "2026-11-01",
@@ -1824,7 +1824,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZCM/1.0/ZC_TSB_ZND_10Y_MA?startperiod=2000-01-01&format=csv",
+   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "count": 227,
    "first_date": "2008-01-01",
    "last_date": "2026-11-01",
@@ -1914,7 +1914,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?startperiod=2000-01-01&format=csv",
    "count": 6602,
    "first_date": "2000-01-03",
    "last_date": "2026-12-18",
@@ -1937,7 +1937,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_EUR_ILS?startperiod=2000-01-01&format=csv",
+   "error": "FetchError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "count": 6602,
    "first_date": "2000-01-03",
    "last_date": "2026-12-18",
@@ -2032,7 +2032,7 @@
    "prev_value": 4156.35,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "spx": {
    "id": "spx",
@@ -2055,7 +2055,7 @@
    "prev_value": 7196.6,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "msci_world": {
    "id": "msci_world",
@@ -2077,7 +2077,7 @@
    "prev_value": 4662.0,
    "prev_date": "2026-12-18",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "nasdaq": {
    "id": "nasdaq",
@@ -2098,7 +2098,7 @@
    "prev_value": 24420.2,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "stoxx50": {
    "id": "stoxx50",
@@ -2119,7 +2119,7 @@
    "prev_value": 6051.28,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "us_1m": {
    "id": "us_1m",
@@ -2140,7 +2140,7 @@
    "prev_value": 4.31,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "us_3m": {
    "id": "us_3m",
@@ -2161,7 +2161,7 @@
    "prev_value": 4.4,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "us_6m": {
    "id": "us_6m",
@@ -2182,7 +2182,7 @@
    "prev_value": 4.6,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "us_1y": {
    "id": "us_1y",
@@ -2203,7 +2203,7 @@
    "prev_value": 4.73,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "us_2y": {
    "id": "us_2y",
@@ -2224,7 +2224,7 @@
    "prev_value": 4.81,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "us_3y": {
    "id": "us_3y",
@@ -2245,7 +2245,7 @@
    "prev_value": 4.81,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "us_5y": {
    "id": "us_5y",
@@ -2266,7 +2266,7 @@
    "prev_value": 4.82,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "us_7y": {
    "id": "us_7y",
@@ -2287,7 +2287,7 @@
    "prev_value": 4.89,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "us_10y": {
    "id": "us_10y",
@@ -2310,7 +2310,7 @@
    "prev_value": 4.99,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "us_20y": {
    "id": "us_20y",
@@ -2331,7 +2331,7 @@
    "prev_value": 5.41,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "us_30y": {
    "id": "us_30y",
@@ -2352,7 +2352,7 @@
    "prev_value": 5.38,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "de_10y": {
    "id": "de_10y",
@@ -2374,7 +2374,7 @@
    "prev_value": 3.15237,
    "prev_date": "2026-12-16",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "vix": {
    "id": "vix",
@@ -2394,7 +2394,7 @@
    "prev_value": 20.38,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "dxy": {
    "id": "dxy",
@@ -2415,7 +2415,7 @@
    "prev_value": 106.05,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "eur_usd": {
    "id": "eur_usd",
@@ -2436,7 +2436,7 @@
    "prev_value": 1.0711,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "brent": {
    "id": "brent",
@@ -2458,7 +2458,7 @@
    "prev_value": 89.66,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "gold": {
    "id": "gold",
@@ -2478,7 +2478,7 @@
    "prev_value": 3734.6,
    "prev_date": "2026-12-17",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "il_home_price_index": {
    "id": "il_home_price_index",
@@ -2616,7 +2616,7 @@
    "prev_value": 3.32592,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "il_real_policy_rate": {
    "id": "il_real_policy_rate",
@@ -2639,7 +2639,7 @@
    "prev_value": 1.51439,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "il_policy_rate_m": {
    "id": "il_policy_rate_m",
@@ -2661,7 +2661,7 @@
    "prev_value": 3.25,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "il_implied_avg_12m": {
    "id": "il_implied_avg_12m",
@@ -2683,7 +2683,7 @@
    "prev_value": 3.10664,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "il_implied_fwd_1y1y": {
    "id": "il_implied_fwd_1y1y",
@@ -2706,7 +2706,7 @@
    "prev_value": 3.78517,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   },
   "il_il_us_10y_spread": {
    "id": "il_il_us_10y_spread",
@@ -2727,7 +2727,7 @@
    "prev_value": -70.211,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-19T08:03:19+00:00"
+   "updated_at": "2026-12-19T14:18:38+00:00"
   }
  }
 }
