@@ -1,6 +1,5 @@
-{"generated_at": "2026-12-21T15:46:22Z",
+{"generated_at": "2026-12-21T23:08:07Z",
 "events": [
-{"date": "2026-11-06", "time": "15:30", "country": "US", "category": "employment", "title": "דוח התעסוקה בארה\"ב (NFP ושיעור אבטלה) – אוקטובר 2026", "source": "BLS", "url": "https://www.bls.gov/schedule/news_release/empsit.htm", "importance": 2},
 {"date": "2026-11-10", "time": "15:30", "country": "US", "category": "inflation", "title": "מדד המחירים לצרכן בארה\"ב – אוקטובר 2026", "source": "BLS", "url": "https://www.bls.gov/schedule/news_release/cpi.htm", "importance": 3},
 {"date": "2026-11-12", "country": "IL", "category": "other", "title": "סחר החוץ של ישראל – אוקטובר 2026", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 1},
 {"date": "2026-11-13", "time": "12:00", "country": "EA", "category": "gdp", "title": "תוצר ותעסוקה בגוש האירו – אומדן מוקדם, רבעון 3 2026", "source": "Eurostat", "url": "https://ec.europa.eu/eurostat/news/release-calendar", "importance": 2},
@@ -219,4 +218,4 @@
 {"date": "2028-01-17", "country": "IL", "category": "employment", "title": "סקר כוח אדם – דצמבר 2027", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 2},
 {"date": "2028-01-17", "country": "IL", "category": "employment", "title": "משרות פנויות – אוקטובר-דצמבר 2027", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 1}
 ],
-"sources": [{"name": "BOI", "status": "ok", "count": 10}, {"name": "CBS", "status": "ok", "count": 85}, {"name": "Fed", "status": "ok", "count": 9}, {"name": "BLS", "status": "ok", "count": 28}, {"name": "BEA", "status": "ok", "count": 28}, {"name": "ECB", "status": "ok", "count": 9}, {"name": "Eurostat", "status": "ok", "count": 49}, {"name": "Manual", "status": "manual", "count": 1}]}
+"sources": [{"name": "BOI", "status": "ok", "count": 10}, {"name": "CBS", "status": "ok", "count": 85}, {"name": "Fed", "status": "ok", "count": 9}, {"name": "BLS", "status": "ok", "count": 27}, {"name": "BEA", "status": "ok", "count": 28}, {"name": "ECB", "status": "ok", "count": 9}, {"name": "Eurostat", "status": "ok", "count": 49}, {"name": "Manual", "status": "manual", "count": 1}]}
