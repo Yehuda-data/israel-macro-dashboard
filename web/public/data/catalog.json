@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T17:20:16+00:00",
+ "generated_at": "2026-12-24T23:03:25+00:00",
  "categories": [
   {
    "id": "real",
@@ -583,7 +583,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTP 404 for https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/GDP_Q_FP_SA_ANNPCH?startperiod=2000-01-01&format=csv",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/GDP_Q_FP_SA_ANNPCH?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x",
    "count": 107,
    "first_date": "2000-01-01",
    "last_date": "2026-07-01",
@@ -630,7 +630,7 @@
    "source": "cbs_series",
    "source_label": "הלמ\"ס",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='apis.cbs.gov.il', port=443): Max retries exceeded with url: /series/data/list?id=668011&format=json&download=false&startPeriod=01-1995&PageSize=1000 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.cbs.gov.il', port=443) at 0x7f9689c34910>, 'Connection",
+   "error": "FetchError: HTTPSConnectionPool(host='apis.cbs.gov.il', port=443): Max retries exceeded with url: /series/data/list?id=668011&format=json&download=false&startPeriod=01-1995&PageSize=1000 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.cbs.gov.il', port=443) at 0x7f5c40629e50>, 'Connection",
    "count": 54,
    "first_date": "2013-04-01",
    "last_date": "2026-07-01",
@@ -653,7 +653,7 @@
    "source": "cbs_series",
    "source_label": "הלמ\"ס",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='apis.cbs.gov.il', port=443): Max retries exceeded with url: /series/data/list?id=668005&format=json&download=false&startPeriod=01-1995&PageSize=1000 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.cbs.gov.il', port=443) at 0x7f9689c35310>, 'Connection",
+   "error": "FetchError: HTTPSConnectionPool(host='apis.cbs.gov.il', port=443): Max retries exceeded with url: /series/data/list?id=668005&format=json&download=false&startPeriod=01-1995&PageSize=1000 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.cbs.gov.il', port=443) at 0x7f5c4062a850>, 'Connection",
    "count": 54,
    "first_date": "2013-04-01",
    "last_date": "2026-07-01",
@@ -676,7 +676,7 @@
    "source": "cbs_series",
    "source_label": "הלמ\"ס",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='apis.cbs.gov.il', port=443): Max retries exceeded with url: /series/data/list?id=668007&format=json&download=false&startPeriod=01-1995&PageSize=1000 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.cbs.gov.il', port=443) at 0x7f9689c35d10>, 'Connection",
+   "error": "FetchError: HTTPSConnectionPool(host='apis.cbs.gov.il', port=443): Max retries exceeded with url: /series/data/list?id=668007&format=json&download=false&startPeriod=01-1995&PageSize=1000 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.cbs.gov.il', port=443) at 0x7f5c4062b250>, 'Connection",
    "count": 30,
    "first_date": "1996-01-01",
    "last_date": "2025-01-01",
@@ -700,7 +700,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/BI_PCT_GDP_A_FP?startperiod=1996-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/BI_PCT_GDP_A_FP?startperiod=1996-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5",
    "count": 30,
    "first_date": "1996-01-01",
    "last_date": "2025-01-01",
@@ -771,7 +771,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/UE_R_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689c3",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/UE_R_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c4062",
    "count": 178,
    "first_date": "2012-01-01",
    "last_date": "2026-10-01",
@@ -819,7 +819,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/EM_R_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689c3",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/EM_R_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c4062",
    "count": 178,
    "first_date": "2012-01-01",
    "last_date": "2026-10-01",
@@ -867,7 +867,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/LF_R_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689c3",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/LF_R_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c40cf",
    "count": 178,
    "first_date": "2012-01-01",
    "last_date": "2026-10-01",
@@ -937,7 +937,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/AW_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689c377",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/AW_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c406285",
    "count": 307,
    "first_date": "2001-03-01",
    "last_date": "2026-09-01",
@@ -961,7 +961,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/AW_BS_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689c",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0/AW_BS_M_SA?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c406",
    "count": 307,
    "first_date": "2001-03-01",
    "last_date": "2026-09-01",
@@ -1031,7 +1031,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PS/1.0/OZAR_A5TZM_M?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PS/1.0/OZAR_A5TZM_M?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c40",
    "count": 312,
    "first_date": "2000-12-01",
    "last_date": "2026-11-01",
@@ -1053,7 +1053,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/GDP_Q_N?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689c36fd",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0/GDP_Q_N?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c4067055",
    "count": 104,
    "first_date": "2000-10-01",
    "last_date": "2026-07-01",
@@ -1098,7 +1098,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BR/1.0/MNT_RIB_BOI_D?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f968",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BR/1.0/MNT_RIB_BOI_D?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c4",
    "count": 9855,
    "first_date": "2000-01-01",
    "last_date": "2026-12-24",
@@ -1123,7 +1123,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP_PCHYTY?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689c3",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP_PCHYTY?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c4062",
    "count": 323,
    "first_date": "2000-01-01",
    "last_date": "2026-11-01",
@@ -1195,7 +1195,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP04_PCHYTY?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP04_PCHYTY?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c40",
    "count": 323,
    "first_date": "2000-01-01",
    "last_date": "2026-11-01",
@@ -1217,7 +1217,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP_PCH?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689c34a5",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP_PCH?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c40628cd",
    "count": 323,
    "first_date": "2000-01-01",
    "last_date": "2026-11-01",
@@ -1241,7 +1241,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZCM/1.0/INF_MIN_TRGT_D?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZCM/1.0/INF_MIN_TRGT_D?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5",
    "count": 324,
    "first_date": "2000-01-01",
    "last_date": "2026-12-01",
@@ -1265,7 +1265,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZCM/1.0/INF_MAX_TRGT_D?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZCM/1.0/INF_MAX_TRGT_D?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5",
    "count": 324,
    "first_date": "2000-01-01",
    "last_date": "2026-12-01",
@@ -1449,7 +1449,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/MAG/1.0/MAG_M1_SA_M?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/MAG/1.0/MAG_M1_SA_M?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c40",
    "count": 306,
    "first_date": "2001-01-01",
    "last_date": "2026-06-01",
@@ -1540,14 +1540,14 @@
    "source": "ecb",
    "source_label": "ECB",
    "status": "ok",
-   "count": 9855,
+   "count": 9856,
    "first_date": "2000-01-01",
-   "last_date": "2026-12-24",
+   "last_date": "2026-12-25",
    "last_value": 2.75,
    "prev_value": 2.75,
-   "prev_date": "2026-12-23",
+   "prev_date": "2026-12-24",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "gb_policy_rate": {
    "id": "gb_policy_rate",
@@ -1569,7 +1569,7 @@
    "last_value": 4.0,
    "prev_value": 4.0,
    "prev_date": "2026-12-11",
-   "outdated": false,
+   "outdated": true,
    "updated_at": "2026-12-23T02:33:29+00:00"
   },
   "jp_policy_rate": {
@@ -1616,7 +1616,7 @@
    "prev_value": 3.42676,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "oecd_cpi_ea": {
    "id": "oecd_cpi_ea",
@@ -1638,7 +1638,7 @@
    "prev_value": 3.8,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "oecd_cpi_us": {
    "id": "oecd_cpi_us",
@@ -1660,7 +1660,7 @@
    "prev_value": 3.73768,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "oecd_cpi_il": {
    "id": "oecd_cpi_il",
@@ -1682,7 +1682,7 @@
    "prev_value": 1.64093,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "il_zc_nom_1y": {
    "id": "il_zc_nom_1y",
@@ -1920,7 +1920,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c40",
    "count": 6605,
    "first_date": "2000-01-03",
    "last_date": "2026-12-23",
@@ -1943,7 +1943,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_EUR_ILS?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_EUR_ILS?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c40",
    "count": 6605,
    "first_date": "2000-01-03",
    "last_date": "2026-12-23",
@@ -1966,7 +1966,7 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "stale",
-   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_GBP_ILS?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f9689",
+   "error": "FetchError: HTTPSConnectionPool(host='edge.boi.gov.il', port=443): Max retries exceeded with url: /FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_GBP_ILS?startperiod=2000-01-01&format=csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='edge.boi.gov.il', port=443) at 0x7f5c40",
    "count": 6605,
    "first_date": "2000-01-03",
    "last_date": "2026-12-23",
@@ -2031,14 +2031,14 @@
    "source": "yahoo",
    "source_label": "Yahoo Finance",
    "status": "ok",
-   "count": 6136,
+   "count": 6137,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-23",
-   "last_value": 4130.54,
-   "prev_value": 4126.45,
-   "prev_date": "2026-12-22",
+   "last_date": "2026-12-24",
+   "last_value": 4165.76,
+   "prev_value": 4130.54,
+   "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "spx": {
    "id": "spx",
@@ -2061,7 +2061,7 @@
    "prev_value": 7378.44,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "msci_world": {
    "id": "msci_world",
@@ -2083,7 +2083,7 @@
    "prev_value": 4721.0,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "nasdaq": {
    "id": "nasdaq",
@@ -2104,7 +2104,7 @@
    "prev_value": 25029.0,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "stoxx50": {
    "id": "stoxx50",
@@ -2125,7 +2125,7 @@
    "prev_value": 6241.5,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "us_1m": {
    "id": "us_1m",
@@ -2146,7 +2146,7 @@
    "prev_value": 4.35,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "us_3m": {
    "id": "us_3m",
@@ -2167,7 +2167,7 @@
    "prev_value": 4.46,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "us_6m": {
    "id": "us_6m",
@@ -2188,7 +2188,7 @@
    "prev_value": 4.66,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "us_1y": {
    "id": "us_1y",
@@ -2209,7 +2209,7 @@
    "prev_value": 4.75,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "us_2y": {
    "id": "us_2y",
@@ -2230,7 +2230,7 @@
    "prev_value": 4.86,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "us_3y": {
    "id": "us_3y",
@@ -2251,7 +2251,7 @@
    "prev_value": 4.86,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "us_5y": {
    "id": "us_5y",
@@ -2272,7 +2272,7 @@
    "prev_value": 4.87,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "us_7y": {
    "id": "us_7y",
@@ -2293,7 +2293,7 @@
    "prev_value": 4.93,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "us_10y": {
    "id": "us_10y",
@@ -2316,7 +2316,7 @@
    "prev_value": 5.03,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "us_20y": {
    "id": "us_20y",
@@ -2337,7 +2337,7 @@
    "prev_value": 5.45,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "us_30y": {
    "id": "us_30y",
@@ -2358,7 +2358,7 @@
    "prev_value": 5.42,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "de_10y": {
    "id": "de_10y",
@@ -2380,7 +2380,7 @@
    "prev_value": 3.27983,
    "prev_date": "2026-12-22",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "vix": {
    "id": "vix",
@@ -2400,7 +2400,7 @@
    "prev_value": 15.68,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "dxy": {
    "id": "dxy",
@@ -2421,7 +2421,7 @@
    "prev_value": 106.37,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "eur_usd": {
    "id": "eur_usd",
@@ -2442,7 +2442,7 @@
    "prev_value": 1.0678,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "brent": {
    "id": "brent",
@@ -2464,7 +2464,7 @@
    "prev_value": 90.65,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "gold": {
    "id": "gold",
@@ -2484,7 +2484,7 @@
    "prev_value": 3618.6,
    "prev_date": "2026-12-23",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "il_home_price_index": {
    "id": "il_home_price_index",
@@ -2622,7 +2622,7 @@
    "prev_value": 3.32592,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "il_real_policy_rate": {
    "id": "il_real_policy_rate",
@@ -2645,7 +2645,7 @@
    "prev_value": 1.51439,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "il_policy_rate_m": {
    "id": "il_policy_rate_m",
@@ -2667,7 +2667,7 @@
    "prev_value": 3.25,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "il_implied_avg_12m": {
    "id": "il_implied_avg_12m",
@@ -2689,7 +2689,7 @@
    "prev_value": 3.10664,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "il_implied_fwd_1y1y": {
    "id": "il_implied_fwd_1y1y",
@@ -2712,7 +2712,7 @@
    "prev_value": 3.78517,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   },
   "il_il_us_10y_spread": {
    "id": "il_il_us_10y_spread",
@@ -2733,7 +2733,7 @@
    "prev_value": -70.211,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2026-12-24T17:20:16+00:00"
+   "updated_at": "2026-12-24T23:03:25+00:00"
   }
  }
 }
