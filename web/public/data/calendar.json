@@ -1,8 +1,5 @@
-{"generated_at": "2026-12-30T12:03:49Z",
+{"generated_at": "2026-12-30T23:37:14Z",
 "events": [
-{"date": "2026-11-15", "country": "IL", "category": "employment", "title": "משרות פנויות – אוגוסט-אוקטובר 2026", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 1},
-{"date": "2026-11-15", "time": "18:30", "country": "IL", "category": "inflation", "title": "מדד המחירים לצרכן – אוקטובר 2026", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 3},
-{"date": "2026-11-15", "time": "18:30", "country": "IL", "category": "other", "title": "מדד מחירי הדירות – אוקטובר 2026", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 2},
 {"date": "2026-11-16", "country": "IL", "category": "gdp", "title": "אומדן תוצר: אומדן ראשון לרבעון השלישי של שנת 2026", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 2},
 {"date": "2026-11-16", "country": "IL", "category": "employment", "title": "סקר כוח אדם – אוקטובר 2026", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 2},
 {"date": "2026-11-18", "time": "12:00", "country": "EA", "category": "inflation", "title": "אינפלציה בגוש האירו (HICP) – נתון סופי, אוקטובר 2026", "source": "Eurostat", "url": "https://ec.europa.eu/eurostat/news/release-calendar", "importance": 2},
@@ -216,4 +213,4 @@
 {"date": "2028-01-17", "country": "IL", "category": "employment", "title": "משרות פנויות – אוקטובר-דצמבר 2027", "source": "CBS", "url": "https://www.cbs.gov.il/he/mediarelease/Pages/default.aspx", "importance": 1},
 {"date": "2028-02-03", "time": "15:15", "country": "EA", "category": "rate_decision", "title": "החלטת ריבית ה-ECB", "source": "ECB", "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html", "importance": 3}
 ],
-"sources": [{"name": "BOI", "status": "ok", "count": 10}, {"name": "CBS", "status": "ok", "count": 84}, {"name": "Fed", "status": "ok", "count": 9}, {"name": "BLS", "status": "ok", "count": 26}, {"name": "BEA", "status": "ok", "count": 28}, {"name": "ECB", "status": "ok", "count": 10}, {"name": "Eurostat", "status": "ok", "count": 48}, {"name": "Manual", "status": "manual", "count": 1}]}
+"sources": [{"name": "BOI", "status": "ok", "count": 10}, {"name": "CBS", "status": "ok", "count": 81}, {"name": "Fed", "status": "ok", "count": 9}, {"name": "BLS", "status": "ok", "count": 26}, {"name": "BEA", "status": "ok", "count": 28}, {"name": "ECB", "status": "ok", "count": 10}, {"name": "Eurostat", "status": "ok", "count": 48}, {"name": "Manual", "status": "manual", "count": 1}]}
