@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T23:50:06+00:00",
+ "generated_at": "2027-01-02T06:42:45+00:00",
  "categories": [
   {
    "id": "real",
@@ -590,7 +590,7 @@
    "prev_value": 17.1489,
    "prev_date": "2026-04-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_gdp_bs_qoq_ann": {
    "id": "il_gdp_bs_qoq_ann",
@@ -613,7 +613,7 @@
    "prev_value": 14.9839,
    "prev_date": "2026-04-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_gdp_ex_abroad_qoq_ann": {
    "id": "il_gdp_ex_abroad_qoq_ann",
@@ -635,7 +635,7 @@
    "prev_value": 10.5897,
    "prev_date": "2026-04-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_gdp_bs_ex_abroad_qoq_ann": {
    "id": "il_gdp_bs_ex_abroad_qoq_ann",
@@ -657,7 +657,7 @@
    "prev_value": 10.2416,
    "prev_date": "2026-04-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_gdp_ex_abroad_annual": {
    "id": "il_gdp_ex_abroad_annual",
@@ -679,7 +679,7 @@
    "prev_value": 1.30525,
    "prev_date": "2024-01-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_gdp_annual": {
    "id": "il_gdp_annual",
@@ -702,7 +702,7 @@
    "prev_value": 1.71114,
    "prev_date": "2024-01-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_gdp_bs_annual": {
    "id": "il_gdp_bs_annual",
@@ -725,7 +725,7 @@
    "prev_value": 0.69568,
    "prev_date": "2024-01-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_consumption_qoq_ann": {
    "id": "il_consumption_qoq_ann",
@@ -746,7 +746,7 @@
    "prev_value": 16.6727,
    "prev_date": "2026-04-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_unemployment": {
    "id": "il_unemployment",
@@ -770,7 +770,7 @@
    "prev_value": 3.07889,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_unemployment_25_64": {
    "id": "il_unemployment_25_64",
@@ -793,7 +793,7 @@
    "prev_value": 3.00406,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_employment": {
    "id": "il_employment",
@@ -816,7 +816,7 @@
    "prev_value": 60.7723,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_employment_25_64": {
    "id": "il_employment_25_64",
@@ -839,7 +839,7 @@
    "prev_value": 79.4401,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_participation": {
    "id": "il_participation",
@@ -862,7 +862,7 @@
    "prev_value": 62.7029,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_participation_25_64": {
    "id": "il_participation_25_64",
@@ -885,7 +885,7 @@
    "prev_value": 81.8879,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_job_openings": {
    "id": "il_job_openings",
@@ -906,7 +906,7 @@
    "prev_value": 144132.0,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_wage_total_3m": {
    "id": "il_wage_total_3m",
@@ -929,7 +929,7 @@
    "prev_value": 3.79146,
    "prev_date": "2026-08-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_wage_business_3m": {
    "id": "il_wage_business_3m",
@@ -952,7 +952,7 @@
    "prev_value": 4.0656,
    "prev_date": "2026-08-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_wage_hitech_3m": {
    "id": "il_wage_hitech_3m",
@@ -975,7 +975,7 @@
    "prev_value": 3.86937,
    "prev_date": "2026-08-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_wage_public_3m": {
    "id": "il_wage_public_3m",
@@ -998,7 +998,7 @@
    "prev_value": 4.24819,
    "prev_date": "2026-08-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_deficit_12m_nis": {
    "id": "il_deficit_12m_nis",
@@ -1019,7 +1019,7 @@
    "prev_value": -74888.5,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_gdp_nominal_4q": {
    "id": "il_gdp_nominal_4q",
@@ -1040,7 +1040,7 @@
    "prev_value": 2197610.0,
    "prev_date": "2026-04-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_deficit_gg_annual": {
    "id": "il_deficit_gg_annual",
@@ -1060,7 +1060,7 @@
    "prev_value": 9.60678,
    "prev_date": "2024-01-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_policy_rate": {
    "id": "il_policy_rate",
@@ -1076,14 +1076,14 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "ok",
-   "count": 9863,
+   "count": 9864,
    "first_date": "2000-01-01",
-   "last_date": "2027-01-01",
+   "last_date": "2027-01-02",
    "last_value": 3.25,
    "prev_value": 3.25,
-   "prev_date": "2026-12-31",
+   "prev_date": "2027-01-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_cpi_yoy": {
    "id": "il_cpi_yoy",
@@ -1107,7 +1107,7 @@
    "prev_value": 1.05668,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_core_cpi_yoy": {
    "id": "il_core_cpi_yoy",
@@ -1130,7 +1130,7 @@
    "prev_value": 0.858082,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_cpi_housing_yoy": {
    "id": "il_cpi_housing_yoy",
@@ -1153,7 +1153,7 @@
    "prev_value": 4.19048,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_cpi_ex_housing_yoy": {
    "id": "il_cpi_ex_housing_yoy",
@@ -1176,7 +1176,7 @@
    "prev_value": -0.096432,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_cpi_mom": {
    "id": "il_cpi_mom",
@@ -1197,7 +1197,7 @@
    "prev_value": -0.0949668,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_infl_target_low": {
    "id": "il_infl_target_low",
@@ -1213,14 +1213,14 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "ok",
-   "count": 324,
+   "count": 325,
    "first_date": "2000-01-01",
-   "last_date": "2026-12-01",
+   "last_date": "2027-01-01",
    "last_value": 1.0,
    "prev_value": 1.0,
-   "prev_date": "2026-11-01",
+   "prev_date": "2026-12-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_infl_target_high": {
    "id": "il_infl_target_high",
@@ -1236,14 +1236,14 @@
    "source": "boi",
    "source_label": "בנק ישראל",
    "status": "ok",
-   "count": 324,
+   "count": 325,
    "first_date": "2000-01-01",
-   "last_date": "2026-12-01",
+   "last_date": "2027-01-01",
    "last_value": 3.0,
    "prev_value": 3.0,
-   "prev_date": "2026-11-01",
+   "prev_date": "2026-12-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_infl_exp_1y": {
    "id": "il_infl_exp_1y",
@@ -1266,7 +1266,7 @@
    "prev_value": 1.75129,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_infl_exp_spf_1y": {
    "id": "il_infl_exp_spf_1y",
@@ -1288,7 +1288,7 @@
    "prev_value": 2.20373,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_infl_exp_swap_1y": {
    "id": "il_infl_exp_swap_1y",
@@ -1310,7 +1310,7 @@
    "prev_value": 1.93333,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_infl_exp_fwd_1_2": {
    "id": "il_infl_exp_fwd_1_2",
@@ -1332,7 +1332,7 @@
    "prev_value": 1.90018,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_infl_exp_fwd_2_3": {
    "id": "il_infl_exp_fwd_2_3",
@@ -1354,7 +1354,7 @@
    "prev_value": 1.98801,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_infl_exp_fwd_5_10": {
    "id": "il_infl_exp_fwd_5_10",
@@ -1376,7 +1376,7 @@
    "prev_value": 1.94466,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_zc_real_1y": {
    "id": "il_zc_real_1y",
@@ -1398,7 +1398,7 @@
    "prev_value": 1.28624,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_m1_yoy": {
    "id": "il_m1_yoy",
@@ -1419,7 +1419,7 @@
    "prev_value": 7.9546,
    "prev_date": "2026-05-01",
    "outdated": true,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_broad_money_yoy": {
    "id": "il_broad_money_yoy",
@@ -1440,7 +1440,7 @@
    "prev_value": 6.7678,
    "prev_date": "2026-04-01",
    "outdated": true,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_monetary_base_yoy": {
    "id": "il_monetary_base_yoy",
@@ -1461,7 +1461,7 @@
    "prev_value": 4.27803,
    "prev_date": "2026-08-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "us_policy_rate": {
    "id": "us_policy_rate",
@@ -1500,14 +1500,14 @@
    "source": "ecb",
    "source_label": "ECB",
    "status": "ok",
-   "count": 9863,
+   "count": 9864,
    "first_date": "2000-01-01",
-   "last_date": "2027-01-01",
+   "last_date": "2027-01-02",
    "last_value": 2.75,
    "prev_value": 2.75,
-   "prev_date": "2026-12-31",
+   "prev_date": "2027-01-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "gb_policy_rate": {
    "id": "gb_policy_rate",
@@ -1572,11 +1572,11 @@
    "count": 323,
    "first_date": "2000-01-01",
    "last_date": "2026-11-01",
-   "last_value": 3.27056,
+   "last_value": 3.41763,
    "prev_value": 3.53749,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "oecd_cpi_ea": {
    "id": "oecd_cpi_ea",
@@ -1598,7 +1598,7 @@
    "prev_value": 4.0,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "oecd_cpi_us": {
    "id": "oecd_cpi_us",
@@ -1620,7 +1620,7 @@
    "prev_value": 3.73768,
    "prev_date": "2026-09-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "oecd_cpi_il": {
    "id": "oecd_cpi_il",
@@ -1635,14 +1635,14 @@
    "source": "oecd_cpi",
    "source_label": "OECD",
    "status": "ok",
-   "count": 322,
+   "count": 323,
    "first_date": "2000-01-01",
-   "last_date": "2026-10-01",
-   "last_value": 1.05668,
-   "prev_value": 1.64093,
-   "prev_date": "2026-09-01",
+   "last_date": "2026-11-01",
+   "last_value": 1.35135,
+   "prev_value": 1.05668,
+   "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_zc_nom_1y": {
    "id": "il_zc_nom_1y",
@@ -1663,7 +1663,7 @@
    "prev_value": 3.06002,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_zc_nom_2y": {
    "id": "il_zc_nom_2y",
@@ -1684,7 +1684,7 @@
    "prev_value": 3.36892,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_zc_nom_3y": {
    "id": "il_zc_nom_3y",
@@ -1705,7 +1705,7 @@
    "prev_value": 3.63672,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_zc_nom_4y": {
    "id": "il_zc_nom_4y",
@@ -1726,7 +1726,7 @@
    "prev_value": 3.76929,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_zc_nom_5y": {
    "id": "il_zc_nom_5y",
@@ -1747,7 +1747,7 @@
    "prev_value": 3.83077,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_zc_nom_7y": {
    "id": "il_zc_nom_7y",
@@ -1768,7 +1768,7 @@
    "prev_value": 4.00855,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_zc_nom_10y": {
    "id": "il_zc_nom_10y",
@@ -1791,7 +1791,7 @@
    "prev_value": 4.26851,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_zc_nom_15y": {
    "id": "il_zc_nom_15y",
@@ -1812,7 +1812,7 @@
    "prev_value": 4.54924,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_zc_real_5y": {
    "id": "il_zc_real_5y",
@@ -1833,7 +1833,7 @@
    "prev_value": 1.93012,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_zc_real_10y": {
    "id": "il_zc_real_10y",
@@ -1854,7 +1854,7 @@
    "prev_value": 2.31969,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_usd_ils": {
    "id": "il_usd_ils",
@@ -1877,7 +1877,7 @@
    "prev_value": 3.319,
    "prev_date": "2026-12-30",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_eur_ils": {
    "id": "il_eur_ils",
@@ -1899,7 +1899,7 @@
    "prev_value": 3.5204,
    "prev_date": "2026-12-30",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_gbp_ils": {
    "id": "il_gbp_ils",
@@ -1921,7 +1921,7 @@
    "prev_value": 4.2196,
    "prev_date": "2026-12-30",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_neer": {
    "id": "il_neer",
@@ -1941,7 +1941,7 @@
    "prev_value": 66.3474,
    "prev_date": "2026-12-30",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_household_debt_gdp": {
    "id": "il_household_debt_gdp",
@@ -1961,7 +1961,7 @@
    "prev_value": 42.5682,
    "prev_date": "2026-04-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_ta125": {
    "id": "il_ta125",
@@ -1976,14 +1976,14 @@
    "source": "yahoo",
    "source_label": "Yahoo Finance",
    "status": "ok",
-   "count": 6142,
+   "count": 6143,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-31",
-   "last_value": 4090.81,
-   "prev_value": 4119.76,
-   "prev_date": "2026-12-30",
+   "last_date": "2027-01-01",
+   "last_value": 4088.4,
+   "prev_value": 4090.81,
+   "prev_date": "2026-12-31",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "spx": {
    "id": "spx",
@@ -2006,7 +2006,7 @@
    "prev_value": 7331.44,
    "prev_date": "2026-12-30",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "msci_world": {
    "id": "msci_world",
@@ -2023,12 +2023,12 @@
    "status": "ok",
    "count": 6842,
    "first_date": "2000-01-03",
-   "last_date": "2027-01-01",
+   "last_date": "2027-01-02",
    "last_value": 4671.02,
    "prev_value": 4671.0,
    "prev_date": "2026-12-31",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "nasdaq": {
    "id": "nasdaq",
@@ -2049,7 +2049,7 @@
    "prev_value": 24729.8,
    "prev_date": "2026-12-30",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "stoxx50": {
    "id": "stoxx50",
@@ -2070,7 +2070,7 @@
    "prev_value": 6311.32,
    "prev_date": "2026-12-30",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "us_1m": {
    "id": "us_1m",
@@ -2336,7 +2336,7 @@
    "prev_value": 3.30941,
    "prev_date": "2026-12-28",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "vix": {
    "id": "vix",
@@ -2356,7 +2356,7 @@
    "prev_value": 16.82,
    "prev_date": "2026-12-30",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "dxy": {
    "id": "dxy",
@@ -2377,7 +2377,7 @@
    "prev_value": 107.0,
    "prev_date": "2026-12-30",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "eur_usd": {
    "id": "eur_usd",
@@ -2398,7 +2398,7 @@
    "prev_value": 1.0597,
    "prev_date": "2026-12-30",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "brent": {
    "id": "brent",
@@ -2420,7 +2420,7 @@
    "prev_value": 87.03,
    "prev_date": "2026-12-30",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "gold": {
    "id": "gold",
@@ -2440,7 +2440,7 @@
    "prev_value": 3533.6,
    "prev_date": "2026-12-30",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_home_price_index": {
    "id": "il_home_price_index",
@@ -2461,7 +2461,7 @@
    "prev_value": 587.6,
    "prev_date": "2026-08-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_home_price_yoy": {
    "id": "il_home_price_yoy",
@@ -2485,7 +2485,7 @@
    "prev_value": -1.6075,
    "prev_date": "2026-08-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_mortgage_rate_cpi_fixed": {
    "id": "il_mortgage_rate_cpi_fixed",
@@ -2506,7 +2506,7 @@
    "prev_value": 3.22,
    "prev_date": "2026-07-01",
    "outdated": true,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_mortgage_rate_nis_fixed": {
    "id": "il_mortgage_rate_nis_fixed",
@@ -2528,7 +2528,7 @@
    "prev_value": 4.63,
    "prev_date": "2026-07-01",
    "outdated": true,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_mortgage_volume": {
    "id": "il_mortgage_volume",
@@ -2550,7 +2550,7 @@
    "prev_value": 10.0899,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_deficit_12m_gdp": {
    "id": "il_deficit_12m_gdp",
@@ -2573,7 +2573,7 @@
    "prev_value": 3.32593,
    "prev_date": "2026-10-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_real_policy_rate": {
    "id": "il_real_policy_rate",
@@ -2596,7 +2596,7 @@
    "prev_value": 1.49871,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_policy_rate_m": {
    "id": "il_policy_rate_m",
@@ -2618,7 +2618,7 @@
    "prev_value": 3.25,
    "prev_date": "2026-12-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_implied_avg_12m": {
    "id": "il_implied_avg_12m",
@@ -2640,7 +2640,7 @@
    "prev_value": 3.06002,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_implied_fwd_1y1y": {
    "id": "il_implied_fwd_1y1y",
@@ -2663,7 +2663,7 @@
    "prev_value": 3.67875,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   },
   "il_il_us_10y_spread": {
    "id": "il_il_us_10y_spread",
@@ -2684,7 +2684,7 @@
    "prev_value": -66.1486,
    "prev_date": "2026-11-01",
    "outdated": false,
-   "updated_at": "2027-01-01T23:50:06+00:00"
+   "updated_at": "2027-01-02T06:42:45+00:00"
   }
  }
 }
